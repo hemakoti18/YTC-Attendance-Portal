@@ -1,67 +1,60 @@
-# 🎓 EduAttend - Student Attendance Portal
+# 🎓 YTC Attendance Portal - Pedabayalu
 
-A modern, responsive, and intuitive web application designed for educators to record, manage, track, and export student attendance seamlessly. Built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)**.
+A modern, responsive, and intuitive web application designed for instructors at **YTC Pedabayalu** to record, manage, track, and export student attendance seamlessly. Built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** featuring an attractive warm editorial color palette (`#E43D12`, `#D6536D`, `#FFA2B6`, `#EFB11D`, `#EBE9E1`).
 
 ---
 
 ## 📸 Screenshots
 
-### 1. Teacher Authentication Page
+### 1. Instructor Authentication Page
 ![Login Page](screenshot-login.png)
 
 ### 2. Main Attendance Dashboard
 ![Main Dashboard](screenshot-dashboard.png)
 
-### 3. Attendance History Modal
-![Attendance History](screenshot-history.png)
+---
+
+## 🎨 Color Palette Pattern
+
+Inspired by modern, warm editorial aesthetics:
+- **Primary Brand Vermilion:** `#E43D12`
+- **Secondary Raspberry Rose:** `#D6536D`
+- **Soft Pastel Blush:** `#FFA2B6`
+- **Golden Honey Amber:** `#EFB11D`
+- **Warm Linen Canvas Background:** `#EBE9E1`
 
 ---
 
-## 🚀 Live Demo & Quick Start
+## 🔑 Instructor Authentication
 
-You can run this project locally without any dependencies, build steps, or servers.
-
-### Quick Launch:
-1. Open the project folder: `attendent portal/`
-2. Double-click `index.html` to open it in your web browser (Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari).
-3. Alternatively, launch with a local server:
-   ```bash
-   # Python 3
-   python -m http.server 8080
-   ```
-   Then navigate to `http://localhost:8080` in your browser.
-
----
-
-## 🔑 Demo Login Credentials
-
-The portal includes built-in demo credentials for quick evaluation:
+Instructor access credentials for portal login:
 
 | Role | Username | Password |
 | :--- | :--- | :--- |
-| **Teacher / Instructor** | `Admin@ytc` | `ytc123` |
+| **Instructor / Admin** | `Admin@ytc` | `ytc123` |
 
-> 💡 **Tip:** A convenient **"Auto-Fill Demo Credentials"** button is provided directly on the login card for one-click access.
+> *Note: For production aesthetics and security, credentials are not displayed publicly on the login screen.*
 
 ---
 
-## 👥 Student Roster Directory (46 Students)
-The portal comes pre-loaded with the official 46-student class roster including roll numbers (`ST001` - `ST046`), full student names, and joining dates.
+## 👥 Student Directory (46 Students - YTC ID Format)
+
+The portal comes pre-loaded with the official 46-student class roster with unique **Student IDs (`YTC01` to `YTC46`)**, full student names, and joining dates.
 
 ---
 
 ## ✨ Features & Requirements Checklist
 
 ### 📌 Core Requirements
-- [x] **Teacher Login Page:** Secure login form with username, password, password toggle visibility, demo auto-fill, and validation.
+- [x] **Instructor Login Page:** Minimalist, clean login form with username, password, password toggle visibility, and error validation.
 - [x] **Live Attendance Dashboard:**
-  - Total number of registered students.
+  - Total number of registered students (`46`).
   - Number of students present (dynamic emerald green badge).
-  - Number of students absent (dynamic crimson red badge).
-  - Overall attendance percentage with an animated visual progress bar.
+  - Number of students absent (dynamic rose red badge).
+  - Overall attendance percentage with an animated warm gradient progress bar.
 - [x] **Student Roster Table:**
-  - Student Roll Number (e.g., `ST001`).
-  - Student Full Name with colored avatar initials.
+  - Student ID (`YTC01` - `YTC46`).
+  - Student Full Name with avatar initials and Joining Date.
   - Current attendance status badge (*Present*, *Absent*, or *Not Marked*).
   - Interactive Action buttons.
 - [x] **Real-Time Attendance Marking:**

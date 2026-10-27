@@ -1,60 +1,82 @@
 /* ==========================================================================
-   EduAttend - Student Attendance Portal Styling
-   Design: Modern, Clean, Professional & Fully Responsive
+   YTC Attendance Portal - Pedabayalu
+   Color Palette: E43D12 (Primary Orange-Red), D6536D (Rose),
+                  FFA2B6 (Soft Pink), EFB11D (Amber Gold), EBE9E1 (Warm Linen)
    ========================================================================== */
 
 :root {
-    /* Color Palette */
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --primary-light: #eff6ff;
-    --primary-border: #bfdbfe;
+    /* Image 1 Palette Constants */
+    --color-orange: #E43D12;
+    --color-rose: #D6536D;
+    --color-pink: #FFA2B6;
+    --color-gold: #EFB11D;
+    --color-linen: #EBE9E1;
 
+    /* Primary Accent */
+    --primary: #E43D12;
+    --primary-hover: #c9340c;
+    --primary-light: #fef2ee;
+    --primary-border: #fbd0c4;
+
+    /* Secondary Palette Accents */
+    --accent-rose: #D6536D;
+    --accent-rose-light: #fdf2f4;
+    --accent-rose-border: #f8c9d2;
+
+    --accent-pink: #FFA2B6;
+    --accent-pink-light: #fff5f7;
+
+    --accent-gold: #EFB11D;
+    --accent-gold-light: #fef8e7;
+    --accent-gold-border: #fce7a8;
+
+    /* Attendance Status Colors */
     --success: #16a34a;
     --success-hover: #15803d;
     --success-light: #f0fdf4;
     --success-border: #bbf7d0;
     --success-text: #166534;
 
-    --danger: #dc2626;
-    --danger-hover: #b91c1c;
-    --danger-light: #fef2f2;
-    --danger-border: #fecaca;
-    --danger-text: #991b1b;
+    --danger: #E43D12;
+    --danger-hover: #c9340c;
+    --danger-light: #fef2ee;
+    --danger-border: #fbd0c4;
+    --danger-text: #b91c1c;
 
-    --warning: #d97706;
-    --warning-hover: #b45309;
-    --warning-light: #fffbeb;
-    --warning-border: #fde68a;
+    --warning: #EFB11D;
+    --warning-hover: #d99c12;
+    --warning-light: #fef8e7;
+    --warning-border: #fce7a8;
 
-    --slate-50: #f8fafc;
-    --slate-100: #f1f5f9;
-    --slate-200: #e2e8f0;
-    --slate-300: #cbd5e1;
-    --slate-400: #94a3b8;
-    --slate-500: #64748b;
-    --slate-600: #475569;
-    --slate-700: #334155;
-    --slate-800: #1e293b;
-    --slate-900: #0f172a;
+    /* Warm Neutrals (Aligned with #EBE9E1) */
+    --slate-50: #fcfbf9;
+    --slate-100: #f6f4ee;
+    --slate-200: #e8e4dc;
+    --slate-300: #d6d0c4;
+    --slate-400: #a7a194;
+    --slate-500: #777063;
+    --slate-600: #565045;
+    --slate-700: #3e3a32;
+    --slate-800: #2a2620;
+    --slate-900: #1a1714;
 
-    --bg-page: #f8fafc;
-    --card-bg: #ffffff;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    --bg-page: #EBE9E1;
+    --card-bg: #FFFFFF;
+    --text-primary: #1a1714;
+    --text-secondary: #565045;
+    --text-muted: #777063;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    /* Warm Shadows */
+    --shadow-sm: 0 1px 3px rgba(42, 38, 32, 0.05);
+    --shadow-md: 0 4px 8px -2px rgba(42, 38, 32, 0.08), 0 2px 4px -2px rgba(42, 38, 32, 0.04);
+    --shadow-lg: 0 12px 20px -4px rgba(42, 38, 32, 0.1), 0 4px 6px -4px rgba(42, 38, 32, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(42, 38, 32, 0.12), 0 8px 10px -6px rgba(42, 38, 32, 0.06);
 
     /* Radii & Transitions */
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
     --radius-full: 9999px;
     --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -84,7 +106,7 @@ body {
 
 /* Typography Helpers */
 h1, h2, h3, h4 {
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.25;
     color: var(--slate-900);
 }
@@ -95,9 +117,9 @@ h1, h2, h3, h4 {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 8px 16px;
+    padding: 9px 18px;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     border-radius: var(--radius-md);
     border: 1px solid transparent;
     cursor: pointer;
@@ -115,12 +137,12 @@ h1, h2, h3, h4 {
 .btn-primary {
     background-color: var(--primary);
     color: #ffffff;
-    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 2px 6px rgba(228, 61, 18, 0.25);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
-    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px rgba(228, 61, 18, 0.35);
 }
 
 .btn-secondary {
@@ -169,7 +191,7 @@ h1, h2, h3, h4 {
 
 .btn-outline-warning {
     background-color: var(--warning-light);
-    color: var(--warning);
+    color: #b45309;
     border-color: var(--warning-border);
 }
 
@@ -190,12 +212,12 @@ h1, h2, h3, h4 {
 }
 
 .btn-sm {
-    padding: 6px 12px;
+    padding: 7px 14px;
     font-size: 0.8125rem;
 }
 
 .btn-xs {
-    padding: 4px 8px;
+    padding: 4px 10px;
     font-size: 0.75rem;
 }
 
@@ -212,7 +234,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   1. LOGIN PAGE STYLES
+   1. LOGIN PAGE STYLES (Warm, Clean, Minimalist)
    ========================================================================== */
 .login-wrapper {
     min-height: 100vh;
@@ -220,7 +242,7 @@ h1, h2, h3, h4 {
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: radial-gradient(circle at top right, #e0e7ff 0%, #f8fafc 60%);
+    background: radial-gradient(circle at top right, #f8dfd8 0%, #EBE9E1 65%);
 }
 
 .login-card {
@@ -230,45 +252,48 @@ h1, h2, h3, h4 {
     border-radius: var(--radius-xl);
     border: 1px solid var(--slate-200);
     box-shadow: var(--shadow-xl);
-    padding: 32px 28px;
+    padding: 36px 32px;
 }
 
 .login-header {
     text-align: center;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
 .brand-badge {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: linear-gradient(135deg, var(--color-orange), var(--color-rose));
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(228, 61, 18, 0.35);
+    margin-bottom: 14px;
 }
 
 .brand-badge.small {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: var(--radius-md);
     margin-bottom: 0;
 }
 
 .portal-title {
     font-size: 1.625rem;
-    font-weight: 700;
-    color: var(--slate-900);
+    font-weight: 800;
+    color: var(--color-orange);
     letter-spacing: -0.02em;
 }
 
 .portal-subtitle {
     font-size: 0.9375rem;
-    color: var(--text-muted);
-    margin-top: 4px;
+    font-weight: 600;
+    color: var(--color-rose);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .login-form .form-group {
@@ -278,7 +303,7 @@ h1, h2, h3, h4 {
 .form-group label {
     display: block;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--slate-700);
     margin-bottom: 6px;
 }
@@ -298,12 +323,12 @@ h1, h2, h3, h4 {
 
 .input-with-icon input {
     width: 100%;
-    height: 42px;
+    height: 44px;
     padding: 8px 12px 8px 40px;
     font-size: 0.9375rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--slate-300);
-    background-color: #ffffff;
+    background-color: var(--slate-50);
     color: var(--text-primary);
     transition: var(--transition);
 }
@@ -311,7 +336,8 @@ h1, h2, h3, h4 {
 .input-with-icon input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(228, 61, 18, 0.15);
 }
 
 .password-toggle-btn {
@@ -340,51 +366,7 @@ h1, h2, h3, h4 {
     min-height: 20px;
     margin-bottom: 12px;
     text-align: center;
-    font-weight: 500;
-}
-
-.demo-credentials-box {
-    margin-top: 24px;
-    padding: 14px;
-    background-color: var(--slate-50);
-    border: 1px dashed var(--slate-300);
-    border-radius: var(--radius-md);
-    text-align: center;
-}
-
-.demo-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--slate-600);
-    margin-bottom: 6px;
-}
-
-.demo-details {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    font-size: 0.8125rem;
-    color: var(--slate-700);
-    margin-bottom: 8px;
-}
-
-.demo-details code {
-    background-color: #ffffff;
-    padding: 2px 6px;
-    border-radius: 4px;
-    border: 1px solid var(--slate-200);
-    font-weight: 600;
-    color: var(--primary);
-}
-
-.fill-demo-btn {
-    font-size: 0.8125rem;
-    margin: 0 auto;
-    display: inline-flex;
 }
 
 /* ==========================================================================
@@ -422,9 +404,9 @@ h1, h2, h3, h4 {
 }
 
 .brand-title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--slate-900);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-orange);
     letter-spacing: -0.01em;
 }
 
@@ -448,16 +430,16 @@ h1, h2, h3, h4 {
 }
 
 .avatar-circle {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    background: linear-gradient(135deg, var(--color-orange), var(--color-rose));
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .teacher-info {
@@ -467,14 +449,15 @@ h1, h2, h3, h4 {
 
 .teacher-name {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--slate-800);
     line-height: 1.2;
 }
 
 .teacher-role {
     font-size: 0.75rem;
-    color: var(--slate-500);
+    color: var(--color-rose);
+    font-weight: 600;
 }
 
 /* Main Content Area */
@@ -493,7 +476,7 @@ h1, h2, h3, h4 {
    DATE SELECTION BAR
    ========================================================================== */
 .date-bar {
-    padding: 16px 20px;
+    padding: 16px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -524,13 +507,13 @@ h1, h2, h3, h4 {
 }
 
 .date-input {
-    height: 38px;
+    height: 40px;
     padding: 6px 12px;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     border-radius: var(--radius-md);
     border: 1px solid var(--slate-300);
-    background-color: #ffffff;
+    background-color: var(--slate-50);
     color: var(--slate-800);
     cursor: pointer;
     transition: var(--transition);
@@ -539,7 +522,7 @@ h1, h2, h3, h4 {
 .date-input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(228, 61, 18, 0.15);
 }
 
 .quick-date-buttons {
@@ -555,9 +538,10 @@ h1, h2, h3, h4 {
 
 .current-date-badge {
     font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--slate-700);
-    background: var(--slate-100);
+    font-weight: 700;
+    color: var(--color-orange);
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
     padding: 6px 14px;
     border-radius: var(--radius-full);
 }
@@ -580,7 +564,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   DASHBOARD STATS CARDS
+   DASHBOARD STATS CARDS (Styled with Palette Accents)
    ========================================================================== */
 .stats-grid {
     display: grid;
@@ -592,10 +576,10 @@ h1, h2, h3, h4 {
     background: #ffffff;
     border: 1px solid var(--slate-200);
     border-radius: var(--radius-lg);
-    padding: 20px;
+    padding: 22px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
 }
@@ -606,8 +590,8 @@ h1, h2, h3, h4 {
 }
 
 .stat-icon-wrapper {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
@@ -615,24 +599,32 @@ h1, h2, h3, h4 {
     flex-shrink: 0;
 }
 
+/* Card 1: Total Students (Warm Orange Accent) */
 .stat-icon-wrapper.blue {
     background-color: var(--primary-light);
-    color: var(--primary);
+    color: var(--color-orange);
+    border: 1px solid var(--primary-border);
 }
 
+/* Card 2: Present (Emerald Green) */
 .stat-icon-wrapper.green {
     background-color: var(--success-light);
     color: var(--success);
+    border: 1px solid var(--success-border);
 }
 
+/* Card 3: Absent (Palette Rose/Orange) */
 .stat-icon-wrapper.red {
-    background-color: var(--danger-light);
-    color: var(--danger);
+    background-color: var(--accent-rose-light);
+    color: var(--color-rose);
+    border: 1px solid var(--accent-rose-border);
 }
 
+/* Card 4: Rate (Palette Amber Gold) */
 .stat-icon-wrapper.purple {
-    background-color: #f3e8ff;
-    color: #7e22ce;
+    background-color: var(--accent-gold-light);
+    color: #b45309;
+    border: 1px solid var(--accent-gold-border);
 }
 
 .stat-content {
@@ -642,7 +634,7 @@ h1, h2, h3, h4 {
 
 .stat-label {
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--slate-500);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -650,8 +642,8 @@ h1, h2, h3, h4 {
 }
 
 .stat-value {
-    font-size: 1.75rem;
-    font-weight: 700;
+    font-size: 1.875rem;
+    font-weight: 800;
     color: var(--slate-900);
     margin: 2px 0;
     line-height: 1.1;
@@ -662,7 +654,7 @@ h1, h2, h3, h4 {
 }
 
 .stat-value.text-absent {
-    color: var(--danger);
+    color: var(--color-rose);
 }
 
 .stat-subtext {
@@ -680,8 +672,8 @@ h1, h2, h3, h4 {
 
 .stat-value-badge {
     font-size: 1.25rem;
-    font-weight: 700;
-    color: #7e22ce;
+    font-weight: 800;
+    color: var(--color-orange);
 }
 
 .progress-bar-container {
@@ -695,7 +687,7 @@ h1, h2, h3, h4 {
 
 .progress-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #3b82f6, #10b981);
+    background: linear-gradient(90deg, var(--color-gold), var(--color-orange));
     border-radius: var(--radius-full);
     transition: width 0.4s ease-out;
 }
@@ -736,7 +728,7 @@ h1, h2, h3, h4 {
 
 .search-box .search-icon {
     position: absolute;
-    left: 10px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--slate-400);
@@ -745,8 +737,8 @@ h1, h2, h3, h4 {
 
 .search-box input {
     width: 100%;
-    height: 38px;
-    padding: 6px 32px 6px 36px;
+    height: 40px;
+    padding: 6px 32px 6px 38px;
     font-size: 0.875rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--slate-300);
@@ -758,7 +750,7 @@ h1, h2, h3, h4 {
     outline: none;
     border-color: var(--primary);
     background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(228, 61, 18, 0.15);
 }
 
 .clear-search-btn {
@@ -786,14 +778,15 @@ h1, h2, h3, h4 {
     background-color: var(--slate-100);
     padding: 3px;
     border-radius: var(--radius-md);
+    border: 1px solid var(--slate-200);
 }
 
 .filter-chip {
     border: none;
     background: transparent;
-    padding: 5px 12px;
+    padding: 6px 14px;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--slate-600);
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -806,8 +799,8 @@ h1, h2, h3, h4 {
 
 .filter-chip.active {
     background-color: #ffffff;
-    color: var(--primary);
-    font-weight: 600;
+    color: var(--color-orange);
+    font-weight: 700;
     box-shadow: var(--shadow-sm);
 }
 
@@ -840,9 +833,9 @@ h1, h2, h3, h4 {
 }
 
 .student-table th {
-    background-color: var(--slate-50);
-    color: var(--slate-600);
-    font-weight: 600;
+    background-color: var(--slate-100);
+    color: var(--slate-700);
+    font-weight: 700;
     text-transform: uppercase;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -866,16 +859,18 @@ h1, h2, h3, h4 {
 }
 
 /* Column Widths */
-.th-roll { width: 15%; }
-.th-name { width: 35%; }
+.th-roll { width: 14%; }
+.th-name { width: 36%; }
 .th-status { width: 25%; }
 .th-action { width: 25%; }
 
+/* Student ID Column (YTC Format) */
 .roll-number {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: 600;
-    color: var(--slate-700);
-    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-orange);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
 }
 
 .student-profile-cell {
@@ -885,21 +880,17 @@ h1, h2, h3, h4 {
 }
 
 .student-avatar {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.75rem;
     color: #ffffff;
     flex-shrink: 0;
-}
-
-.student-name {
-    font-weight: 600;
-    color: var(--slate-900);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .student-info-group {
@@ -907,9 +898,15 @@ h1, h2, h3, h4 {
     flex-direction: column;
 }
 
+.student-name {
+    font-weight: 600;
+    color: var(--slate-900);
+}
+
 .student-joining-date {
     font-size: 0.75rem;
     color: var(--slate-500);
+    margin-top: 1px;
 }
 
 /* ==========================================================================
@@ -919,10 +916,10 @@ h1, h2, h3, h4 {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: var(--radius-full);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.02em;
     text-transform: capitalize;
 }
@@ -934,7 +931,7 @@ h1, h2, h3, h4 {
     border-radius: 50%;
 }
 
-/* Present Badge: Vibrant Emerald Green */
+/* Present Badge */
 .status-badge.status-present {
     background-color: var(--success-light);
     color: var(--success-text);
@@ -944,17 +941,17 @@ h1, h2, h3, h4 {
     background-color: var(--success);
 }
 
-/* Absent Badge: Vibrant Crimson Red */
+/* Absent Badge */
 .status-badge.status-absent {
-    background-color: var(--danger-light);
-    color: var(--danger-text);
-    border: 1px solid var(--danger-border);
+    background-color: var(--accent-rose-light);
+    color: var(--color-rose);
+    border: 1px solid var(--accent-rose-border);
 }
 .status-badge.status-absent::before {
-    background-color: var(--danger);
+    background-color: var(--color-rose);
 }
 
-/* Unmarked Badge: Slate / Muted */
+/* Unmarked Badge */
 .status-badge.status-unmarked {
     background-color: var(--slate-100);
     color: var(--slate-600);
@@ -984,13 +981,13 @@ h1, h2, h3, h4 {
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: var(--transition);
-    border: 1px solid var(--slate-200);
+    border: 1px solid var(--slate-300);
     background-color: #ffffff;
     color: var(--slate-600);
 }
 
 .mark-button:hover {
-    border-color: var(--slate-300);
+    border-color: var(--slate-400);
     background-color: var(--slate-50);
 }
 
@@ -1010,16 +1007,16 @@ h1, h2, h3, h4 {
 
 /* Absent Action Button */
 .mark-button.absent:hover {
-    border-color: var(--danger-border);
-    background-color: var(--danger-light);
-    color: var(--danger);
+    border-color: var(--accent-rose-border);
+    background-color: var(--accent-rose-light);
+    color: var(--color-rose);
 }
 
 .mark-button.absent.selected {
-    background-color: var(--danger);
+    background-color: var(--color-orange);
     color: #ffffff;
-    border-color: var(--danger);
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+    border-color: var(--color-orange);
+    box-shadow: 0 2px 6px rgba(228, 61, 18, 0.3);
 }
 
 /* Empty State */
@@ -1051,7 +1048,7 @@ h1, h2, h3, h4 {
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(26, 23, 20, 0.65);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -1076,12 +1073,6 @@ h1, h2, h3, h4 {
     display: flex;
     flex-direction: column;
     max-height: 85vh;
-    animation: modalSlideUp 0.25s ease-out;
-}
-
-@keyframes modalSlideUp {
-    from { transform: translateY(16px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
 }
 
 .modal-header {
@@ -1096,11 +1087,12 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--slate-800);
+    color: var(--color-orange);
 }
 
 .modal-title-group h2 {
     font-size: 1.25rem;
+    color: var(--color-orange);
 }
 
 .modal-close-btn {
@@ -1145,12 +1137,12 @@ h1, h2, h3, h4 {
 }
 
 .history-table th {
-    background-color: var(--slate-50);
+    background-color: var(--slate-100);
     padding: 10px 14px;
     text-align: left;
     font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--slate-600);
+    font-weight: 700;
+    color: var(--slate-700);
     border-bottom: 1px solid var(--slate-200);
 }
 
@@ -1206,6 +1198,7 @@ h1, h2, h3, h4 {
     align-items: center;
     gap: 10px;
     font-size: 0.875rem;
+    font-weight: 500;
     color: var(--slate-800);
     transform: translateX(100%);
     opacity: 0;
@@ -1222,11 +1215,11 @@ h1, h2, h3, h4 {
 }
 
 .toast-danger {
-    border-left: 4px solid var(--danger);
+    border-left: 4px solid var(--color-orange);
 }
 
 .toast-info {
-    border-left: 4px solid var(--primary);
+    border-left: 4px solid var(--color-orange);
 }
 
 /* ==========================================================================

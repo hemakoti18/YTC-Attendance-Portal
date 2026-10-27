@@ -6,57 +6,57 @@
 const DEMO_USERNAME = "Admin@ytc";
 const DEMO_PASSWORD = "ytc123";
 
-// Default Student Roster (Total 46 Students)
+// Default Student Roster (Total 46 Students - YTC ID Format)
 const students = [
-    { roll: "ST001", name: "Ch. SHIVA RAJ", joiningDate: "05/10/2026", color: "#2563eb" },
-    { roll: "ST002", name: "B. MANOJ KUMAR", joiningDate: "05/10/2026", color: "#7c3aed" },
-    { roll: "ST003", name: "K. H. JANARDAN PADAL", joiningDate: "06/10/2026", color: "#db2777" },
-    { roll: "ST004", name: "V. PUNDARIKAKSHA", joiningDate: "05/10/2026", color: "#ea580c" },
-    { roll: "ST005", name: "M. RAMU", joiningDate: "05/10/2026", color: "#059669" },
-    { roll: "ST006", name: "A. VENKATA RAMANA", joiningDate: "05/10/2026", color: "#0891b2" },
-    { roll: "ST007", name: "K. LOKESH KUMAR", joiningDate: "06/10/2026", color: "#4f46e5" },
-    { roll: "ST008", name: "M. JOHAN", joiningDate: "06/10/2026", color: "#d97706" },
-    { roll: "ST009", name: "J. DILIP KUMAR", joiningDate: "05/10/2026", color: "#0d9488" },
-    { roll: "ST010", name: "Ch. NAGENDRA", joiningDate: "06/10/2026", color: "#65a30d" },
-    { roll: "ST011", name: "M. GIRI PRASAD", joiningDate: "06/10/2026", color: "#9333ea" },
-    { roll: "ST012", name: "V. BUCHI RAJU", joiningDate: "06/10/2026", color: "#e11d48" },
-    { roll: "ST013", name: "M. H. PRASAD", joiningDate: "06/10/2026", color: "#0284c7" },
-    { roll: "ST014", name: "K. SHIVAJI", joiningDate: "05/10/2026", color: "#16a34a" },
-    { roll: "ST015", name: "T. SIVA KUMAR", joiningDate: "05/10/2026", color: "#ca8a04" },
-    { roll: "ST016", name: "P. V. RAMESH", joiningDate: "05/10/2026", color: "#4338ca" },
-    { roll: "ST017", name: "S. DEVI CHARAN", joiningDate: "06/10/2026", color: "#be185d" },
-    { roll: "ST018", name: "P. RAM BABU", joiningDate: "05/10/2026", color: "#c2410c" },
-    { roll: "ST019", name: "V. SIMHADRI BABU", joiningDate: "05/10/2026", color: "#047857" },
-    { roll: "ST020", name: "M. S. MADHU KUMAR", joiningDate: "05/10/2026", color: "#0e7490" },
-    { roll: "ST021", name: "G. SOMESH KUMAR", joiningDate: "05/10/2026", color: "#3730a3" },
-    { roll: "ST022", name: "T. TIRUPATI KUMAR", joiningDate: "05/10/2026", color: "#b45309" },
-    { roll: "ST023", name: "P. SRAVAN", joiningDate: "05/10/2026", color: "#0f766e" },
-    { roll: "ST024", name: "V. SANTOSH KUMAR", joiningDate: "05/10/2026", color: "#4d7c0f" },
-    { roll: "ST025", name: "P. GANESH", joiningDate: "05/10/2026", color: "#7e22ce" },
-    { roll: "ST026", name: "G. JAMAN DORA", joiningDate: "06/10/2026", color: "#be123c" },
-    { roll: "ST027", name: "K. BALASUBRAMANYAM", joiningDate: "05/10/2026", color: "#0369a1" },
-    { roll: "ST028", name: "M. VARAPRASAD", joiningDate: "06/10/2026", color: "#15803d" },
-    { roll: "ST029", name: "K. KRISHNA BABU", joiningDate: "07/10/2026", color: "#a16207" },
-    { roll: "ST030", name: "V. Santosh kumar", joiningDate: "08/10/2026", color: "#312e81" },
-    { roll: "ST031", name: "K. Bhanu prasad", joiningDate: "08/10/2026", color: "#9d174d" },
-    { roll: "ST032", name: "P. Deva Prathap", joiningDate: "08/10/2026", color: "#9a3412" },
-    { roll: "ST033", name: "S. Ganesh", joiningDate: "09/10/2026", color: "#065f46" },
-    { roll: "ST034", name: "K. Harshan kumar", joiningDate: "13/10/2026", color: "#155e75" },
-    { roll: "ST035", name: "K. Srinu", joiningDate: "13/10/2026", color: "#1e1b4b" },
-    { roll: "ST036", name: "M. Sankara Rao", joiningDate: "16/10/2026", color: "#78350f" },
-    { roll: "ST037", name: "Ch. Gowri prasad Babu", joiningDate: "21/10/2026", color: "#115e59" },
-    { roll: "ST038", name: "K. Muddu krishna", joiningDate: "22/10/2026", color: "#365314" },
-    { roll: "ST039", name: "G. Arunachalam", joiningDate: "22/10/2026", color: "#581c87" },
-    { roll: "ST040", name: "S. Suri Babu", joiningDate: "23/10/2026", color: "#881337" },
-    { roll: "ST041", name: "V. Mahesh babu", joiningDate: "23/10/2026", color: "#075985" },
-    { roll: "ST042", name: "P. Adivasu", joiningDate: "24/10/2026", color: "#14532d" },
-    { roll: "ST043", name: "K. Satya Sagar", joiningDate: "26/10/2026", color: "#713f12" },
-    { roll: "ST044", name: "T. Dhamesh", joiningDate: "26/10/2026", color: "#1e3a8a" },
-    { roll: "ST045", name: "B. Balaraju", joiningDate: "26/10/2026", color: "#831843" },
-    { roll: "ST046", name: "P. Jayaram", joiningDate: "26/10/2026", color: "#7c2d12" }
+    { id: "YTC01", roll: "YTC01", name: "Ch. SHIVA RAJ", joiningDate: "05/10/2026", color: "#E43D12" },
+    { id: "YTC02", roll: "YTC02", name: "B. MANOJ KUMAR", joiningDate: "05/10/2026", color: "#D6536D" },
+    { id: "YTC03", roll: "YTC03", name: "K. H. JANARDAN PADAL", joiningDate: "06/10/2026", color: "#EFB11D" },
+    { id: "YTC04", roll: "YTC04", name: "V. PUNDARIKAKSHA", joiningDate: "05/10/2026", color: "#059669" },
+    { id: "YTC05", roll: "YTC05", name: "M. RAMU", joiningDate: "05/10/2026", color: "#2563eb" },
+    { id: "YTC06", roll: "YTC06", name: "A. VENKATA RAMANA", joiningDate: "05/10/2026", color: "#7c3aed" },
+    { id: "YTC07", roll: "YTC07", name: "K. LOKESH KUMAR", joiningDate: "06/10/2026", color: "#ea580c" },
+    { id: "YTC08", roll: "YTC08", name: "M. JOHAN", joiningDate: "06/10/2026", color: "#0891b2" },
+    { id: "YTC09", roll: "YTC09", name: "J. DILIP KUMAR", joiningDate: "05/10/2026", color: "#E43D12" },
+    { id: "YTC10", roll: "YTC10", name: "Ch. NAGENDRA", joiningDate: "06/10/2026", color: "#D6536D" },
+    { id: "YTC11", roll: "YTC11", name: "M. GIRI PRASAD", joiningDate: "06/10/2026", color: "#EFB11D" },
+    { id: "YTC12", roll: "YTC12", name: "V. BUCHI RAJU", joiningDate: "06/10/2026", color: "#059669" },
+    { id: "YTC13", roll: "YTC13", name: "M. H. PRASAD", joiningDate: "06/10/2026", color: "#2563eb" },
+    { id: "YTC14", roll: "YTC14", name: "K. SHIVAJI", joiningDate: "05/10/2026", color: "#7c3aed" },
+    { id: "YTC15", roll: "YTC15", name: "T. SIVA KUMAR", joiningDate: "05/10/2026", color: "#ea580c" },
+    { id: "YTC16", roll: "YTC16", name: "P. V. RAMESH", joiningDate: "05/10/2026", color: "#0891b2" },
+    { id: "YTC17", roll: "YTC17", name: "S. DEVI CHARAN", joiningDate: "06/10/2026", color: "#E43D12" },
+    { id: "YTC18", roll: "YTC18", name: "P. RAM BABU", joiningDate: "05/10/2026", color: "#D6536D" },
+    { id: "YTC19", roll: "YTC19", name: "V. SIMHADRI BABU", joiningDate: "05/10/2026", color: "#EFB11D" },
+    { id: "YTC20", roll: "YTC20", name: "M. S. MADHU KUMAR", joiningDate: "05/10/2026", color: "#059669" },
+    { id: "YTC21", roll: "YTC21", name: "G. SOMESH KUMAR", joiningDate: "05/10/2026", color: "#2563eb" },
+    { id: "YTC22", roll: "YTC22", name: "T. TIRUPATI KUMAR", joiningDate: "05/10/2026", color: "#7c3aed" },
+    { id: "YTC23", roll: "YTC23", name: "P. SRAVAN", joiningDate: "05/10/2026", color: "#ea580c" },
+    { id: "YTC24", roll: "YTC24", name: "V. SANTOSH KUMAR", joiningDate: "05/10/2026", color: "#0891b2" },
+    { id: "YTC25", roll: "YTC25", name: "P. GANESH", joiningDate: "05/10/2026", color: "#E43D12" },
+    { id: "YTC26", roll: "YTC26", name: "G. JAMAN DORA", joiningDate: "06/10/2026", color: "#D6536D" },
+    { id: "YTC27", roll: "YTC27", name: "K. BALASUBRAMANYAM", joiningDate: "05/10/2026", color: "#EFB11D" },
+    { id: "YTC28", roll: "YTC28", name: "M. VARAPRASAD", joiningDate: "06/10/2026", color: "#059669" },
+    { id: "YTC29", roll: "YTC29", name: "K. KRISHNA BABU", joiningDate: "07/10/2026", color: "#2563eb" },
+    { id: "YTC30", roll: "YTC30", name: "V. Santosh kumar", joiningDate: "08/10/2026", color: "#7c3aed" },
+    { id: "YTC31", roll: "YTC31", name: "K. Bhanu prasad", joiningDate: "08/10/2026", color: "#ea580c" },
+    { id: "YTC32", roll: "YTC32", name: "P. Deva Prathap", joiningDate: "08/10/2026", color: "#0891b2" },
+    { id: "YTC33", roll: "YTC33", name: "S. Ganesh", joiningDate: "09/10/2026", color: "#E43D12" },
+    { id: "YTC34", roll: "YTC34", name: "K. Harshan kumar", joiningDate: "13/10/2026", color: "#D6536D" },
+    { id: "YTC35", roll: "YTC35", name: "K. Srinu", joiningDate: "13/10/2026", color: "#EFB11D" },
+    { id: "YTC36", roll: "YTC36", name: "M. Sankara Rao", joiningDate: "16/10/2026", color: "#059669" },
+    { id: "YTC37", roll: "YTC37", name: "Ch. Gowri prasad Babu", joiningDate: "21/10/2026", color: "#2563eb" },
+    { id: "YTC38", roll: "YTC38", name: "K. Muddu krishna", joiningDate: "22/10/2026", color: "#7c3aed" },
+    { id: "YTC39", roll: "YTC39", name: "G. Arunachalam", joiningDate: "22/10/2026", color: "#ea580c" },
+    { id: "YTC40", roll: "YTC40", name: "S. Suri Babu", joiningDate: "23/10/2026", color: "#0891b2" },
+    { id: "YTC41", roll: "YTC41", name: "V. Mahesh babu", joiningDate: "23/10/2026", color: "#E43D12" },
+    { id: "YTC42", roll: "YTC42", name: "P. Adivasu", joiningDate: "24/10/2026", color: "#D6536D" },
+    { id: "YTC43", roll: "YTC43", name: "K. Satya Sagar", joiningDate: "26/10/2026", color: "#EFB11D" },
+    { id: "YTC44", roll: "YTC44", name: "T. Dhamesh", joiningDate: "26/10/2026", color: "#059669" },
+    { id: "YTC45", roll: "YTC45", name: "B. Balaraju", joiningDate: "26/10/2026", color: "#2563eb" },
+    { id: "YTC46", roll: "YTC46", name: "P. Jayaram", joiningDate: "26/10/2026", color: "#7c3aed" }
 ];
 
-const STORAGE_KEY = "attendease_records_v1";
+const STORAGE_KEY = "ytc_attendance_records_v2";
 const SESSION_KEY = "attendease_logged_in";
 
 // Active filter state 
@@ -70,7 +70,6 @@ const loginError = document.getElementById("loginError");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
 const togglePasswordBtn = document.getElementById("togglePasswordBtn");
-const fillDemoBtn = document.getElementById("fillDemoBtn");
 const logoutButton = document.getElementById("logoutButton");
 
 const dateInput = document.getElementById("attendanceDate");
@@ -352,23 +351,13 @@ loginForm.addEventListener("submit", event => {
         loginPage.classList.add("hidden");
         app.classList.remove("hidden");
         sessionStorage.setItem(SESSION_KEY, "true");
-        showToast("Welcome back, Teacher!", "success");
+        showToast("Welcome back, Instructor!", "success");
         renderTable();
     } else {
-        loginError.textContent = "Invalid username or password. Please use demo credentials.";
+        loginError.textContent = "Invalid username or password. Please try again.";
         passwordInput.focus();
     }
 });
-
-// Auto-fill demo credentials
-if (fillDemoBtn) {
-    fillDemoBtn.addEventListener("click", () => {
-        usernameInput.value = DEMO_USERNAME;
-        passwordInput.value = DEMO_PASSWORD;
-        loginError.textContent = "";
-        showToast("Credentials filled! Click 'Sign In'", "info");
-    });
-}
 
 // Show/Hide password toggle
 if (togglePasswordBtn) {
@@ -582,8 +571,8 @@ exportButton.addEventListener("click", () => {
     const rate = students.length > 0 ? Math.round((presentCount / students.length) * 100) : 0;
 
     const rows = [
-        ["Class", "Grade 10-A", "Date", formatDate(date)],
-        ["Roll Number", "Student Name", "Joining Date", "Attendance Status", "Date"],
+        ["Portal", "YTC Attendance Portal - Pedabayalu", "Date", formatDate(date)],
+        ["Student ID", "Student Name", "Joining Date", "Attendance Status", "Date"],
         ...dataRows.map(r => [r[1], r[2], r[3], r[4], r[0]]),
         [],
         ["SUMMARY METRICS", "", "", "", ""],
@@ -600,7 +589,7 @@ exportButton.addEventListener("click", () => {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = `attendance-Grade10A-${date}.csv`;
+    link.download = `attendance-YTC-Pedabayalu-${date}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();
