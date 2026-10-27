@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAttend - Student Attendance Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.45 9L12 4.34 20.55 9 12 13.66 3.45 9zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z'/></svg>">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. LOGIN PAGE VIEW                         -->
+    <!-- ========================================== -->
+    <div id="loginPage" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="brand-badge">
+                    <svg class="brand-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <h1 class="portal-title">EduAttend</h1>
+                <p class="portal-subtitle">Teacher Attendance Portal</p>
+            </div>
+
+            <form id="loginForm" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Teacher Username</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="username" placeholder="Enter username (e.g. teacher)" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" id="password" placeholder="Enter password (e.g. teach123)" required autocomplete="current-password">
+                        <button type="button" id="togglePasswordBtn" class="password-toggle-btn" title="Show/Hide Password" aria-label="Toggle password visibility">
+                            <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loginError" class="login-error" role="alert"></div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-block">
+                    <span>Sign In to Portal</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+
+                <!-- Quick Demo Login Helper -->
+                <div class="demo-credentials-box">
+                    <div class="demo-header">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <span>Demo Credentials</span>
+                    </div>
+                    <div class="demo-details">
+                        <span>Username: <code>teacher</code></span>
+                        <span>Password: <code>teach123</code></span>
+                    </div>
+                    <button type="button" id="fillDemoBtn" class="btn btn-ghost btn-sm fill-demo-btn">
+                        Auto-Fill Demo Credentials
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN APPLICATION (DASHBOARD)            -->
+    <!-- ========================================== -->
+    <div id="app" class="app-layout hidden">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="header-container">
+                <div class="brand-group">
+                    <div class="brand-badge small">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="brand-title">EduAttend Portal</h1>
+                        <span class="class-label">Class: <strong>Grade 10-A</strong> &bull; Academic Year 2026-27</span>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="teacher-profile">
+                        <div class="avatar-circle">SJ</div>
+                        <div class="teacher-info">
+                            <span class="teacher-name">Sarah Jenkins</span>
+                            <span class="teacher-role">Class Instructor</span>
+                        </div>
+                    </div>
+                    <button id="historyButton" class="btn btn-secondary" title="View attendance records for previous dates">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>History</span>
+                    </button>
+                    <button id="logoutButton" class="btn btn-outline" title="Log out of portal">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Date Selection & Status Bar -->
+            <section class="date-bar card">
+                <div class="date-left">
+                    <div class="date-input-group">
+                        <label for="attendanceDate" class="date-label">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span>Attendance Date:</span>
+                        </label>
+                        <input type="date" id="attendanceDate" class="date-input" aria-label="Select attendance date">
+                    </div>
+                    <div class="quick-date-buttons">
+                        <button type="button" id="todayBtn" class="btn btn-xs btn-outline">Today</button>
+                        <button type="button" id="yesterdayBtn" class="btn btn-xs btn-outline">Yesterday</button>
+                    </div>
+                </div>
+
+                <div class="date-right">
+                    <span id="selectedDateLabel" class="current-date-badge">Records for Today</span>
+                    <span id="saveIndicator" class="save-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Saved locally</span>
+                    </span>
+                </div>
+            </section>
+
+            <!-- Dashboard Stats Summary -->
+            <section class="stats-grid" aria-label="Attendance Statistics">
+                <!-- Total Students -->
+                <div class="stat-card stat-total">
+                    <div class="stat-icon-wrapper blue">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-label">Total Students</span>
+                        <h2 class="stat-value" id="totalStudents">0</h2>
+                        <span class="stat-subtext">Registered in Roster</span>
+                    </div>
+                </div>
+
+                <!-- Present Count -->
+                <div class="stat-card stat-present">
+                    <div class="stat-icon-wrapper green">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-label">Present</span>
+                        <h2 class="stat-value text-present" id="presentCount">0</h2>
+                        <span class="stat-subtext">Students in Class</span>
+                    </div>
+                </div>
+
+                <!-- Absent Count -->
+                <div class="stat-card stat-absent">
+                    <div class="stat-icon-wrapper red">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-label">Absent</span>
+                        <h2 class="stat-value text-absent" id="absentCount">0</h2>
+                        <span class="stat-subtext">Students Missing</span>
+                    </div>
+                </div>
+
+                <!-- Attendance Percentage -->
+                <div class="stat-card stat-percentage">
+                    <div class="stat-icon-wrapper purple">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="5" x2="5" y2="19"/>
+                            <circle cx="6.5" cy="6.5" r="2.5"/>
+                            <circle cx="17.5" cy="17.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="percentage-header">
+                            <span class="stat-label">Attendance Rate</span>
+                            <span class="stat-value-badge" id="attendancePercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="attendanceProgress" class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="stat-subtext" id="markedCount">0 of 0 marked</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table Controls & Student Roster -->
+            <section class="roster-section card">
+                <!-- Controls Toolbar -->
+                <div class="roster-toolbar">
+                    <div class="toolbar-left">
+                        <!-- Search Box (Bonus Challenge 1) -->
+                        <div class="search-box">
+                            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="Search by student name or roll..." aria-label="Search student">
+                            <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+                        </div>
+
+                        <!-- Status Filter Chips -->
+                        <div class="status-filters" role="group" aria-label="Filter students by status">
+                            <button type="button" class="filter-chip active" data-filter="all">All</button>
+                            <button type="button" class="filter-chip" data-filter="present">Present</button>
+                            <button type="button" class="filter-chip" data-filter="absent">Absent</button>
+                            <button type="button" class="filter-chip" data-filter="unmarked">Unmarked</button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <!-- Batch Operations -->
+                        <div class="action-dropdown-group">
+                            <button type="button" id="markAllPresentBtn" class="btn btn-sm btn-outline-success" title="Mark all filtered students present">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>All Present</span>
+                            </button>
+                            <button type="button" id="markAllAbsentBtn" class="btn btn-sm btn-outline-danger" title="Mark all filtered students absent">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                                <span>All Absent</span>
+                            </button>
+                        </div>
+
+                        <!-- Reset Button (Bonus Challenge 2) -->
+                        <button type="button" id="resetButton" class="btn btn-sm btn-outline-warning" title="Reset attendance for selected date">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                            </svg>
+                            <span>Reset</span>
+                        </button>
+
+                        <!-- CSV Download Button (Bonus Challenge 4) -->
+                        <button type="button" id="exportButton" class="btn btn-sm btn-primary" title="Export attendance to CSV">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span>Export CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Table (Requirement 3) -->
+                <div class="table-container">
+                    <table class="student-table" aria-label="Student Attendance List">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="th-roll">Roll Number</th>
+                                <th scope="col" class="th-name">Student Name</th>
+                                <th scope="col" class="th-status">Attendance Status</th>
+                                <th scope="col" class="th-action">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+
+                    <!-- Empty State for Search / Filter -->
+                    <div id="emptyState" class="empty-state hidden">
+                        <div class="empty-icon-wrap">
+                            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                <line x1="8" y1="11" x2="14" y2="11"/>
+                            </svg>
+                        </div>
+                        <h3>No students found</h3>
+                        <p>No student matches your current search or filter criteria.</p>
+                        <button type="button" id="resetFilterBtn" class="btn btn-sm btn-secondary">Clear Filters</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. ATTENDANCE HISTORY MODAL                -->
+    <!-- (Bonus Challenge 5)                        -->
+    <!-- ========================================== -->
+    <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <h2 id="historyModalTitle">Attendance History</h2>
+                </div>
+                <button type="button" id="closeHistoryBtn" class="modal-close-btn" aria-label="Close history modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Browse through all saved attendance records across past dates.</p>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Attendance %</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                    <div id="historyEmptyState" class="history-empty hidden">
+                        <p>No historical attendance records saved yet. Start marking attendance to build history!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="closeHistoryFooterBtn" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
