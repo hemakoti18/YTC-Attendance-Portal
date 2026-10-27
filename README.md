@@ -1,27 +1,29 @@
 # 🎓 YTC Attendance Portal - Pedabayalu
 
-A modern, responsive, and intuitive web application designed for instructors at **YTC Pedabayalu** to record, manage, track, and export student attendance seamlessly. Built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** featuring an attractive warm editorial color palette (`#E43D12`, `#D6536D`, `#FFA2B6`, `#EFB11D`, `#EBE9E1`).
+A modern, responsive, and intuitive web application designed for instructors at **YTC Pedabayalu** to record, manage, track, and export student attendance seamlessly. Built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** featuring a clean **light blue combination theme** and the official **Pedabayalu YTC campus photo** as the login background.
 
 ---
 
 ## 📸 Screenshots
 
-### 1. Instructor Authentication Page
+### 1. Instructor Authentication Page (with Pedabayalu YTC Campus Entrance)
 ![Login Page](screenshot-login.png)
 
-### 2. Main Attendance Dashboard
+### 2. Main Attendance Dashboard (Light Blue Combination Theme)
 ![Main Dashboard](screenshot-dashboard.png)
 
 ---
 
-## 🎨 Color Palette Pattern
+## 🎨 Design & Color Palette
 
-Inspired by modern, warm editorial aesthetics:
-- **Primary Brand Vermilion:** `#E43D12`
-- **Secondary Raspberry Rose:** `#D6536D`
-- **Soft Pastel Blush:** `#FFA2B6`
-- **Golden Honey Amber:** `#EFB11D`
-- **Warm Linen Canvas Background:** `#EBE9E1`
+- **Theme Palette:** Soothing, professional **Light Blue Combinations** for every dashboard card and box:
+  - **Total Students Box:** Ice Sky Blue (`#f0f9ff` / `#e0f2fe` with `#7dd3fc` border)
+  - **Present Box:** Mint Aqua-Blue (`#ecfdf5` / `#e0f7fa` with `#80deea` border)
+  - **Absent Box:** Soft Rose Sky (`#fef2f2` / `#f0f7ff` with `#fecaca` border)
+  - **Attendance Rate Box:** Royal Ice-Blue (`#eff6ff` / `#dbeafe` with `#93c5fd` border)
+  - **Page Canvas:** Airy soft light blue (`#f0f7ff`)
+- **Typography & Readability:** Deep navy and slate (`#0f172a` / `#1e293b` / `#0369a1`) for optimal readability and contrast.
+- **Login Experience:** Authentic high-resolution photo of the **Pedabayalu YTC campus entrance** with a frosted glassmorphism card.
 
 ---
 
