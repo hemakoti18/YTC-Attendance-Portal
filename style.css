@@ -364,6 +364,52 @@ h1, h2, h3, h4 {
     color: var(--text-primary);
 }
 
+/* User Requested Custom Button Styles */
+/* Request 1: Light Blue Logout Button */
+.btn-logout {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+    font-weight: 700;
+}
+
+.btn-logout:hover {
+    background-color: #bae6fd;
+    color: #0369a1;
+    border-color: #7dd3fc;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.2);
+}
+
+/* Request 2: History Button using #EBE2CC from user screenshot */
+.btn-history {
+    background-color: #EBE2CC;
+    color: #4a3b29;
+    border: 1px solid #ded0b2;
+    font-weight: 700;
+}
+
+.btn-history:hover {
+    background-color: #e2d7be;
+    color: #2b2219;
+    border-color: #cdbfa0;
+    box-shadow: 0 2px 8px rgba(100, 80, 50, 0.15);
+}
+
+/* Request 3: New Join Button matching website interface palette */
+.btn-new-joiner {
+    background: linear-gradient(135deg, #E43D12 0%, #eb4f25 100%);
+    color: #ffffff;
+    border: 1px solid #c7330d;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(228, 61, 18, 0.28);
+}
+
+.btn-new-joiner:hover {
+    background: linear-gradient(135deg, #c7330d 0%, #E43D12 100%);
+    box-shadow: 0 4px 14px rgba(228, 61, 18, 0.38);
+    transform: translateY(-1px);
+}
+
 .btn-outline-success {
     background-color: var(--success-light);
     color: var(--success-text);
@@ -539,6 +585,36 @@ h1, h2, h3, h4 {
 .login-header {
     text-align: center;
     margin-bottom: 24px;
+}
+
+/* Aarohan Institution Logo Styles */
+.brand-institution-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    background: #ffffff;
+    padding: 2px;
+    border: 1.5px solid var(--box-border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.login-institution-logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.login-institution-logo {
+    width: 76px;
+    height: 76px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    background: #ffffff;
+    padding: 3px;
+    border: 2px solid #EBE2CC;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
 }
 
 .brand-badge {
@@ -1099,7 +1175,7 @@ h1, h2, h3, h4 {
     color: var(--absent-text-sub);
 }
 
-/* Box 4: Attendance Rate (Vibrant Terracotta #E43D12 & Golden Amber #EFB11D) */
+/* Box 4: Attendance Donut Percentage (Vibrant Terracotta #E43D12 & Golden Amber #EFB11D) */
 .stat-card.stat-percentage {
     background: var(--rate-card-bg);
     border: 1px solid var(--rate-card-border);
@@ -1111,10 +1187,63 @@ h1, h2, h3, h4 {
     box-shadow: 0 8px 24px var(--c-primary-shadow);
 }
 
-.stat-card.stat-percentage .stat-icon-wrapper {
-    background-color: var(--rate-icon-bg);
-    color: var(--rate-icon-color);
-    border: 1px solid var(--rate-icon-border);
+/* Donut Chart Container */
+.donut-chart-container {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-chart {
+    width: 62px;
+    height: 62px;
+    display: block;
+}
+
+.donut-bg {
+    stroke: #fcd9ce;
+    transition: stroke 0.3s ease;
+}
+
+[data-theme="dark"] .donut-bg {
+    stroke: #451a0a;
+}
+
+[data-theme="blue"] .donut-bg {
+    stroke: #bfdbfe;
+}
+
+.donut-fill {
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.donut-center-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-number {
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--c-primary);
+    line-height: 1;
+}
+
+[data-theme="dark"] .donut-number {
+    color: #fb923c;
+}
+
+[data-theme="blue"] .donut-number {
+    color: #2563eb;
 }
 
 .stat-card.stat-percentage .stat-label {
@@ -1948,6 +2077,111 @@ h1, h2, h3, h4 {
 
 .toast-info {
     border-left: 4px solid var(--c-primary);
+}
+
+/* ==========================================================================
+   NEW JOINER MODAL STYLES
+   ========================================================================== */
+.modal-badge-icon.new-joiner-badge-icon {
+    background: #fff2ef;
+    color: #E43D12;
+    border: 1px solid #fca590;
+}
+
+.modal-subtitle {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.new-joiner-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.form-row-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-control {
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--box-border);
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--c-primary-shadow);
+}
+
+.form-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+}
+
+.required {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.color-picker-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.color-swatch-label {
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.color-swatch-label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.swatch-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.color-swatch-label input[type="radio"]:checked + .swatch-circle {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 3px var(--c-primary);
+}
+
+.form-error {
+    background-color: var(--danger-light);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-top: 14px;
 }
 
 /* ==========================================================================

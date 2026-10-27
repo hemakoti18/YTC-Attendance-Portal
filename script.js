@@ -56,6 +56,36 @@ const students = [
     { id: "YTC46", roll: "YTC46", name: "P. Jayaram", joiningDate: "26/10/2026", color: "#7c3aed" }
 ];
 
+// Persistent Custom Joiners Storage
+const CUSTOM_STUDENTS_KEY = "ytc_custom_students_v1";
+
+function loadCustomStudents() {
+    try {
+        const raw = localStorage.getItem(CUSTOM_STUDENTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveCustomStudents(list) {
+    try {
+        localStorage.setItem(CUSTOM_STUDENTS_KEY, JSON.stringify(list));
+    } catch (e) {
+        console.error("Error saving custom students", e);
+    }
+}
+
+// Merge saved new joiners into student roster
+const savedCustomStudents = loadCustomStudents();
+if (Array.isArray(savedCustomStudents) && savedCustomStudents.length > 0) {
+    savedCustomStudents.forEach(cs => {
+        if (!students.some(s => s.id === cs.id)) {
+            students.push(cs);
+        }
+    });
+}
+
 const STORAGE_KEY = "ytc_attendance_records_v3";
 const SESSION_KEY = "attendease_logged_in";
 
@@ -326,7 +356,19 @@ function updateSummary() {
     presentCountEl.textContent = present;
     absentCountEl.textContent = absent;
     attendancePercentageEl.textContent = `${percentage}%`;
-    attendanceProgressEl.style.width = `${percentage}%`;
+    if (attendanceProgressEl) {
+        attendanceProgressEl.style.width = `${percentage}%`;
+    }
+    const donutFill = document.getElementById("attendanceDonutFill");
+    if (donutFill) {
+        const circumference = 131.95;
+        const offset = circumference - (percentage / 100) * circumference;
+        donutFill.style.strokeDashoffset = offset;
+    }
+    const headerTotalCountEl = document.getElementById("headerTotalCount");
+    if (headerTotalCountEl) {
+        headerTotalCountEl.textContent = `${students.length} Students`;
+    }
     markedCountEl.textContent = `${marked} of ${students.length} marked (${students.length - marked} pending)`;
 
     const selectedDate = dateInput.value;
@@ -1052,6 +1094,7 @@ document.addEventListener("keydown", event => {
         if (!historyModal.classList.contains("hidden")) closeHistoryModal();
         if (!breakdownModal.classList.contains("hidden")) closeBreakdownModal();
         if (!performanceModal.classList.contains("hidden")) closePerformanceModal();
+        if (newJoinerModal && !newJoinerModal.classList.contains("hidden")) closeNewJoinerModal();
     }
 });
 
@@ -1110,61 +1153,143 @@ function seedInitialDataIfEmpty() {
 }
 
 // ==========================================================================
-// Theme Management (Campus Palette, Dark Charcoal, Sky Light Blue)
+// Theme Management (Defaults to Campus Theme)
 // ==========================================================================
 const THEME_STORAGE_KEY = "ytc_attendance_theme";
-const themeMenuBtn = document.getElementById("themeMenuBtn");
-const themeMenu = document.getElementById("themeMenu");
-const themeBtnText = document.getElementById("themeBtnText");
-const themeOptions = document.querySelectorAll(".theme-option");
-
-const themeLabels = {
-    campus: "Campus Theme",
-    dark: "Dark Charcoal",
-    blue: "Sky Light Blue"
-};
 
 function applyTheme(themeName) {
-    if (!themeLabels[themeName]) themeName = "campus";
-    document.body.dataset.theme = themeName;
-    if (themeBtnText) themeBtnText.textContent = themeLabels[themeName];
-
-    themeOptions.forEach(opt => {
-        opt.classList.toggle("active", opt.dataset.theme === themeName);
-    });
-
-    try {
-        localStorage.setItem(THEME_STORAGE_KEY, themeName);
-    } catch (e) {
-        console.warn("Could not save theme preference:", e);
-    }
+    document.body.dataset.theme = themeName || "campus";
 }
+applyTheme("campus");
 
-if (themeMenuBtn && themeMenu) {
-    themeMenuBtn.addEventListener("click", event => {
-        event.stopPropagation();
-        themeMenu.classList.toggle("hidden");
-    });
+// ==========================================================================
+// New Joiner Admission Modal & Controller (Request 3)
+// ==========================================================================
+const newJoinerBtn = document.getElementById("newJoinerBtn");
+const newJoinerModal = document.getElementById("newJoinerModal");
+const closeNewJoinerBtn = document.getElementById("closeNewJoinerBtn");
+const cancelNewJoinerBtn = document.getElementById("cancelNewJoinerBtn");
+const newJoinerForm = document.getElementById("newJoinerForm");
+const newStudentIdInput = document.getElementById("newStudentId");
+const newJoiningDateInput = document.getElementById("newJoiningDate");
+const newStudentNameInput = document.getElementById("newStudentName");
+const newJoinerError = document.getElementById("newJoinerError");
 
-    document.addEventListener("click", event => {
-        if (!themeMenu.contains(event.target) && event.target !== themeMenuBtn) {
-            themeMenu.classList.add("hidden");
+function getNextStudentId() {
+    let maxNum = 0;
+    students.forEach(s => {
+        const match = (s.id || s.roll || "").match(/^YTC0*(\d+)$/i);
+        if (match) {
+            const num = parseInt(match[1], 10);
+            if (num > maxNum) maxNum = num;
         }
     });
+    const nextNum = maxNum + 1;
+    return nextNum < 10 ? `YTC0${nextNum}` : `YTC${nextNum}`;
+}
 
-    themeOptions.forEach(opt => {
-        opt.addEventListener("click", () => {
-            const chosenTheme = opt.dataset.theme;
-            applyTheme(chosenTheme);
-            themeMenu.classList.add("hidden");
-            showToast(`Theme changed to ${themeLabels[chosenTheme]}`, "info");
-        });
+function openNewJoinerModal() {
+    if (newStudentIdInput) newStudentIdInput.value = getNextStudentId();
+    if (newJoiningDateInput) newJoiningDateInput.value = localDateString();
+    if (newStudentNameInput) {
+        newStudentNameInput.value = "";
+        setTimeout(() => newStudentNameInput.focus(), 80);
+    }
+    if (newJoinerError) {
+        newJoinerError.textContent = "";
+        newJoinerError.classList.add("hidden");
+    }
+    if (newJoinerModal) newJoinerModal.classList.remove("hidden");
+}
+
+function closeNewJoinerModal() {
+    if (newJoinerModal) newJoinerModal.classList.add("hidden");
+}
+
+if (newJoinerBtn) {
+    newJoinerBtn.addEventListener("click", openNewJoinerModal);
+}
+if (closeNewJoinerBtn) {
+    closeNewJoinerBtn.addEventListener("click", closeNewJoinerModal);
+}
+if (cancelNewJoinerBtn) {
+    cancelNewJoinerBtn.addEventListener("click", closeNewJoinerModal);
+}
+if (newJoinerModal) {
+    newJoinerModal.addEventListener("click", event => {
+        if (event.target === newJoinerModal) {
+            closeNewJoinerModal();
+        }
     });
 }
 
-// Load saved theme (defaults to campus)
-const initialTheme = localStorage.getItem(THEME_STORAGE_KEY) || "campus";
-applyTheme(initialTheme);
+if (newJoinerForm) {
+    newJoinerForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const id = newStudentIdInput.value.trim().toUpperCase();
+        const name = newStudentNameInput.value.trim();
+        const rawDate = newJoiningDateInput.value;
+
+        if (!id) {
+            showNewJoinerError("Please enter a valid Student ID.");
+            return;
+        }
+        if (students.some(s => (s.id || "").toUpperCase() === id || (s.roll || "").toUpperCase() === id)) {
+            showNewJoinerError(`Student ID "${id}" is already registered! Please choose a unique ID.`);
+            return;
+        }
+        if (!name) {
+            showNewJoinerError("Please enter the student's full name.");
+            return;
+        }
+        if (!rawDate) {
+            showNewJoinerError("Please select a joining date.");
+            return;
+        }
+
+        // Format date to DD/MM/YYYY
+        const parts = rawDate.split("-");
+        const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
+
+        const selectedColorRadio = document.querySelector('input[name="avatarColor"]:checked');
+        const color = selectedColorRadio ? selectedColorRadio.value : "#E43D12";
+
+        const newStudent = {
+            id: id,
+            roll: id,
+            name: name,
+            joiningDate: formattedDate,
+            color: color
+        };
+
+        students.push(newStudent);
+
+        // Persist to custom students
+        const currentCustom = loadCustomStudents();
+        currentCustom.push(newStudent);
+        saveCustomStudents(currentCustom);
+
+        // Update UI counters and tables
+        totalStudentsEl.textContent = students.length;
+        const headerTotalCountEl = document.getElementById("headerTotalCount");
+        if (headerTotalCountEl) {
+            headerTotalCountEl.textContent = `${students.length} Students`;
+        }
+
+        renderTable();
+        updateSummaryStats();
+        closeNewJoinerModal();
+        showToast(`🎉 New joiner ${id} (${name}) enrolled successfully!`, "success");
+    });
+}
+
+function showNewJoinerError(msg) {
+    if (newJoinerError) {
+        newJoinerError.textContent = msg;
+        newJoinerError.classList.remove("hidden");
+    }
+}
 
 // ==========================================================================
 // Initialization
@@ -1193,5 +1318,7 @@ if (requestedView || sessionStorage.getItem(SESSION_KEY) === "true") {
         openBreakdownModal("absent");
     } else if (requestedView === "perf") {
         openPerformanceModal();
+    } else if (requestedView === "joiner") {
+        openNewJoinerModal();
     }
 }
