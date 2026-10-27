@@ -589,32 +589,31 @@ h1, h2, h3, h4 {
 
 /* Aarohan Institution Logo Styles */
 .brand-institution-logo {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-full);
-    object-fit: cover;
-    background: #ffffff;
-    padding: 2px;
-    border: 1.5px solid var(--box-border);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    height: 52px;
+    width: auto;
+    max-width: 70px;
+    object-fit: contain;
     flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+    transition: transform 0.2s ease;
+}
+
+.brand-institution-logo:hover {
+    transform: scale(1.05);
 }
 
 .login-institution-logo-wrap {
     display: flex;
     justify-content: center;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .login-institution-logo {
-    width: 76px;
-    height: 76px;
-    border-radius: var(--radius-full);
-    object-fit: cover;
-    background: #ffffff;
-    padding: 3px;
-    border: 2px solid #EBE2CC;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    height: 96px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.18));
 }
 
 .brand-badge {
