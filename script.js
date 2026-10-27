@@ -281,20 +281,13 @@ function renderTable() {
                 if (isPresent) statusBadgeText = "Present";
                 if (isAbsent) statusBadgeText = "Absent";
 
-                const initials = getInitials(student.name);
-
                 return `
                 <tr>
                     <td class="roll-number">${student.roll}</td>
                     <td class="student-name-cell">
-                        <div class="student-profile-cell">
-                            <div class="student-avatar" style="background-color: ${student.color}">
-                                ${initials}
-                            </div>
-                            <div class="student-info-group">
-                                <span class="student-name">${student.name}</span>
-                                ${student.joiningDate ? `<span class="student-joining-date">Joined: ${student.joiningDate}</span>` : ""}
-                            </div>
+                        <div class="student-info-group">
+                            <span class="student-name">${student.name}</span>
+                            ${student.joiningDate ? `<span class="student-joining-date">Joined: ${student.joiningDate}</span>` : ""}
                         </div>
                     </td>
                     <td>
@@ -803,18 +796,12 @@ function renderBreakdownTable() {
     }
 
     breakdownTableBody.innerHTML = filtered.map(student => {
-        const initials = getInitials(student.name);
         const isPresent = currentBreakdownStatus === "present";
         return `
             <tr>
                 <td class="roll-number">${student.id || student.roll}</td>
                 <td>
-                    <div class="student-profile-cell">
-                        <div class="student-avatar" style="background-color: ${student.color}">
-                            ${initials}
-                        </div>
-                        <span class="student-name">${student.name}</span>
-                    </div>
+                    <span class="student-name">${student.name}</span>
                 </td>
                 <td style="color: var(--slate-500); font-size: 0.8125rem;">
                     ${student.joiningDate || "—"}
@@ -983,19 +970,13 @@ function renderPerformanceTable() {
     }
 
     perfTableBody.innerHTML = filtered.map(item => {
-        const initials = getInitials(item.student.name);
         return `
             <tr>
                 <td class="roll-number">${item.student.id || item.student.roll}</td>
                 <td>
-                    <div class="student-profile-cell">
-                        <div class="student-avatar" style="background-color: ${item.student.color}">
-                            ${initials}
-                        </div>
-                        <div class="student-info-group">
-                            <span class="student-name">${item.student.name}</span>
-                            <span class="student-joining-date">Joined: ${item.student.joiningDate || "—"}</span>
-                        </div>
+                    <div class="student-info-group">
+                        <span class="student-name">${item.student.name}</span>
+                        <span class="student-joining-date">Joined: ${item.student.joiningDate || "—"}</span>
                     </div>
                 </td>
                 <td>
