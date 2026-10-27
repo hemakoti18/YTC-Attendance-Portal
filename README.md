@@ -1,29 +1,47 @@
 # 🎓 YTC Attendance Portal - Pedabayalu
 
-A modern, responsive, and intuitive web application designed for instructors at **YTC Pedabayalu** to record, manage, track, and export student attendance seamlessly. Built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** featuring a clean **light blue combination theme** and the official **Pedabayalu YTC campus photo** as the login background.
+A high-performance, modern, and intuitive web application designed for instructors at **Youth Training Center (YTC) Pedabayalu, ITDA** to record, manage, evaluate, and export student attendance. Built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)**.
+
+The portal features an authentic design system inspired by the **Pedabayalu YTC Campus Architecture** and the **Loket Brand Color Palette**, complete with multi-theme support (**Campus Terracotta & Cream**, **Dark Charcoal**, and **Sky Light Blue**).
 
 ---
 
-## 📸 Screenshots
+## 📸 Visual Previews
 
-### 1. Instructor Authentication Page (with Pedabayalu YTC Campus Entrance)
+### 1. Teacher Authentication (Blended Campus Entrance Photo & Frosted Glass Card)
 ![Login Page](screenshot-login.png)
 
-### 2. Main Attendance Dashboard (Light Blue Combination Theme)
+### 2. Main Attendance Dashboard (Campus Palette: Terracotta, Amber, Berry & Linen Cream)
 ![Main Dashboard](screenshot-dashboard.png)
+
+### 3. Student Breakdown Modal (Present / Absent Students)
+![Breakdown Modal](screenshot-breakdown-present.png)
+
+### 4. Attendance Performance Levels Modal (4 Tiers: Good, Above Avg, Below Avg, Poor)
+![Performance Modal](screenshot-performance.png)
+
+### 5. Dark Charcoal Theme (Night Mode with Amber Accents)
+![Dark Theme](screenshot-dark.png)
 
 ---
 
-## 🎨 Design & Color Palette
+## 🎨 Official Brand Color Palette (Loket Design System)
 
-- **Theme Palette:** Soothing, professional **Light Blue Combinations** for every dashboard card and box:
-  - **Total Students Box:** Ice Sky Blue (`#f0f9ff` / `#e0f2fe` with `#7dd3fc` border)
-  - **Present Box:** Mint Aqua-Blue (`#ecfdf5` / `#e0f7fa` with `#80deea` border)
-  - **Absent Box:** Soft Rose Sky (`#fef2f2` / `#f0f7ff` with `#fecaca` border)
-  - **Attendance Rate Box:** Royal Ice-Blue (`#eff6ff` / `#dbeafe` with `#93c5fd` border)
-  - **Page Canvas:** Airy soft light blue (`#f0f7ff`)
-- **Typography & Readability:** Deep navy and slate (`#0f172a` / `#1e293b` / `#0369a1`) for optimal readability and contrast.
-- **Login Experience:** Authentic high-resolution photo of the **Pedabayalu YTC campus entrance** with a frosted glassmorphism card.
+The portal incorporates the signature 5-color palette derived from the **Pedabayalu YTC Campus Entrance Arch & Architecture**:
+
+| Hex Code | Color Name | Role in Portal |
+| :--- | :--- | :--- |
+| `#E43D12` | **Pedabayalu Terracotta / Vermilion** | Arch Lettering, Brand Logo, Primary Action Buttons, Student IDs, Poor Tier, Attendance Rate Fill |
+| `#D6536D` | **Rose Berry Mauve** | Absent Stat Card, Absent Badges & Action Buttons, Below Average Tier Accent |
+| `#FFA2B6` | **Coral Peach / Blush Pink** | Soft Absent Card Tint, Pill Borders, Pillar Accent Highlights |
+| `#EFB11D` | **Golden Amber / Marigold** | Total Students Card, Above Average Tier, Rate Fill Gradient, Glowing Campus Chips |
+| `#EBE9E1` | **Linen Off-White / Alabaster Cream** | Editorial Canvas Background, Table Header Tint, Card Borders |
+
+### 🌗 Multi-Theme Support
+Instructors can switch themes on the fly from the navigation bar:
+- 🎨 **Campus Theme (Default):** Warm terracotta, golden amber, rose berry on an editorial linen cream canvas.
+- 🌙 **Dark Charcoal:** Deep obsidian `#121214` and slate `#1c1c20` with amber and orange accents.
+- 🌊 **Sky Light Blue:** Crisp airy sky blue combinations across all cards and backgrounds.
 
 ---
 
@@ -33,111 +51,76 @@ Instructor access credentials for portal login:
 
 | Role | Username | Password |
 | :--- | :--- | :--- |
-| **Instructor / Admin** | `Admin@ytc` | `ytc123` |
+| **Admin Instructor** | `Admin@ytc` | `ytc123` |
 
-> *Note: For production aesthetics and security, credentials are not displayed publicly on the login screen.*
+> *Note: In adherence to clean UI standards, credentials and hints are kept secure in memory and not rendered visibly on the page.*
 
 ---
 
-## 👥 Student Directory (46 Students - YTC ID Format)
+## 👥 Student Directory (46 Students — YTC ID Format)
 
-The portal comes pre-loaded with the official 46-student class roster with unique **Student IDs (`YTC01` to `YTC46`)**, full student names, and joining dates.
+The portal comes pre-loaded with the official 46-student roster with strictly formatted **Student IDs (`YTC01` to `YTC46`)**, full names, and joining dates:
+
+- `YTC01` — Ch. SHIVA RAJ (Joined: 05/10/2026)
+- `YTC02` — B. MANOJ KUMAR (Joined: 05/10/2026)
+- `YTC03` — K. H. JANARDAN PADAL (Joined: 06/10/2026)
+- `YTC04` — V. PUNDARIKAKSHA (Joined: 05/10/2026)
+- `... through YTC46` — P. Jayaram (Joined: 26/10/2026)
+
+---
+
+## 📊 Interactive Stat Cards & Modals
+
+1. **Total Students Card (`46`):**
+   - Click to reset all search/status filters and show the full 46-student roster.
+
+2. **Present Students Card:**
+   - Click to open the **Present Students Breakdown Modal** with instant search and student count.
+
+3. **Absent Students Card:**
+   - Click to open the **Absent Students Breakdown Modal** to quickly view all missing students.
+
+4. **Attendance Rate Card:**
+   - Click to open the **Student Attendance Performance Levels Modal**, featuring cumulative percentage metrics across 4 grading tiers:
+     - 🟢 **76% – 100%:** **Good**
+     - 🟡 **51% – 75%:** **Above Average**
+     - 🟠 **26% – 50%:** **Below Average**
+     - 🔴 **0% – 25%:** **Poor**
+   - Includes real-time tier tabs, student search, and a one-click **Export Performance Report (CSV)** feature.
 
 ---
 
 ## ✨ Features & Requirements Checklist
 
 ### 📌 Core Requirements
-- [x] **Instructor Login Page:** Minimalist, clean login form with username, password, password toggle visibility, and error validation.
-- [x] **Live Attendance Dashboard:**
-  - Total number of registered students (`46`).
-  - Number of students present (dynamic emerald green badge).
-  - Number of students absent (dynamic rose red badge).
-  - Overall attendance percentage with an animated warm gradient progress bar.
-- [x] **Student Roster Table:**
-  - Student ID (`YTC01` - `YTC46`).
-  - Student Full Name with avatar initials and Joining Date.
-  - Current attendance status badge (*Present*, *Absent*, or *Not Marked*).
-  - Interactive Action buttons.
-- [x] **Real-Time Attendance Marking:**
-  - One-click **✓ Present** and **× Absent** buttons for each student.
-  - Instant dashboard recalculation without page reload.
-  - Clicking the active status again clears/unmarks the record.
-- [x] **Date Selection:**
-  - Interactive HTML5 date picker to record or view attendance for any date.
-  - Dynamic formatted display header (e.g., `Records for Tue, Oct 27, 2026 (Today)`).
-  - Quick **Today** and **Yesterday** shortcut buttons.
-- [x] **Professional UI/UX Design:**
-  - Clean card-based layout, subtle elevation shadows, accessible contrast.
-  - Emerald green for Present, crimson red for Absent, slate gray for Unmarked.
-  - Fully responsive across mobile phones, tablets, and desktop displays.
+- [x] **Instructor Login:** Blended campus entrance photo background, frosted glass card, secure form validation.
+- [x] **Live Attendance Dashboard:** Total students, present count, absent count, attendance percentage bar.
+- [x] **Student Roster Table:** Student ID (`YTC01` - `YTC46`), student name with avatar initials, joining date, status badge, action buttons.
+- [x] **Real-Time Attendance Marking:** One-click Present/Absent buttons with immediate recalculation.
+- [x] **Date Selection:** HTML5 date picker with Quick Today/Yesterday shortcut buttons and localized date header.
+- [x] **Professional UI/UX:** Warm editorial aesthetic, distinct color combinations for every box, fully responsive.
 
-### ⭐ All 5 Bonus Challenges Implemented
-- [x] **1. Search Functionality:** Real-time search filter matching student name or roll number with an instant clear button.
-- [x] **2. Reset Attendance:** Clean reset button with confirmation dialogue to clear marks for the selected date.
-- [x] **3. LocalStorage Persistence:** All attendance records are automatically saved to `localStorage` per date (`attendease_records_v1`), persisting across browser sessions and refreshes.
-- [x] **4. CSV Export Feature:** One-click download of attendance data into a UTF-8 encoded `.csv` file (complete with headers, student roster, date, and summary breakdown).
-- [x] **5. Historical Attendance Log:** A dedicated **History** modal displaying all previous dates with total attendance, present/absent breakdown, percentage, and a **"View / Edit"** button to load any past date.
-- [x] **Extra Perks:**
-  - Batch **"All Present"** and **"All Absent"** action buttons.
-  - Status filter tabs: `All`, `Present`, `Absent`, `Unmarked`.
-  - Floating Toast Notifications for real-time feedback.
+### ⭐ All 5 Bonus Challenges
+- [x] **1. Search Box:** Real-time search filter matching student name or Student ID with clear button.
+- [x] **2. Reset Attendance:** Confirmation dialogue to reset attendance records for the selected date.
+- [x] **3. LocalStorage Persistence:** Persistent multi-day attendance records stored under key `ytc_attendance_records_v3`.
+- [x] **4. CSV Export:** Instant download of formatted attendance reports for any selected date.
+- [x] **5. Attendance History Log:** Dedicated History modal displaying records across all previous dates with a "View / Edit" action.
 
 ---
 
 ## 📁 Project Architecture
 
-The project adheres strictly to separation of concerns:
-
 ```text
 attendent portal/
-├── index.html              # Clean semantic HTML5 layout & accessible components
-├── style.css               # Modern CSS3 styling (CSS Variables, Flexbox, CSS Grid)
-├── script.js               # Application logic, data persistence, event handlers
-├── README.md               # Project documentation and guide
-├── screenshot-login.png    # Preview of the Teacher Login Page
-├── screenshot-dashboard.png# Preview of the Main Dashboard
-└── screenshot-history.png  # Preview of the History Log Modal
+├── index.html                    # Semantic HTML5 layout & accessible components
+├── style.css                     # Loket Campus palette, multi-theme CSS variables, responsive design
+├── script.js                     # 46-student roster, state persistence, theme switcher, modal controllers
+├── login-bg.png                  # High-resolution Pedabayalu YTC campus entrance photo
+├── README.md                     # Comprehensive project documentation
+├── screenshot-login.png          # Preview of the Teacher Login Page
+├── screenshot-dashboard.png      # Preview of the Main Dashboard
+├── screenshot-breakdown-present.png # Preview of the Present Breakdown Modal
+├── screenshot-performance.png    # Preview of the Performance Levels Modal
+└── screenshot-dark.png           # Preview of the Dark Charcoal Theme
 ```
-
----
-
-## 🛠️ Technologies Used
-
-- **HTML5:** Semantic markup, accessibility attributes (`aria-*`, `role`), forms, tables.
-- **CSS3:** Custom properties (CSS variables), Grid & Flexbox, micro-animations, responsive media queries.
-- **JavaScript (ES6+):** Modular event handling, DOM manipulation, `localStorage` API, Blob API for file download.
-
----
-
-## 📤 Step-by-Step GitHub Upload Guide
-
-To upload this project to your GitHub repository:
-
-1. **Initialize Git repository in this folder:**
-   ```bash
-   git init
-   git branch -M main
-   ```
-
-2. **Stage and commit all project files:**
-   ```bash
-   git add index.html style.css script.js README.md screenshot-login.png screenshot-dashboard.png screenshot-history.png
-   git commit -m "Initial commit: Student Attendance Portal with all core features and bonus challenges"
-   ```
-
-3. **Link to your GitHub repository:**
-   - Create a new repository on [GitHub](https://github.com/new) named `student-attendance-portal`.
-   - Run the following commands (replace `<YOUR-USERNAME>` with your GitHub username):
-   ```bash
-   git remote add origin https://github.com/<YOUR-USERNAME>/student-attendance-portal.git
-   git push -u origin main
-   ```
-
----
-
-## 👨‍🏫 Author & License
-
-Developed for the **Student Attendance Portal** project assignment.  
-Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-

@@ -13,7 +13,7 @@ const students = [
     { id: "YTC03", roll: "YTC03", name: "K. H. JANARDAN PADAL", joiningDate: "06/10/2026", color: "#EFB11D" },
     { id: "YTC04", roll: "YTC04", name: "V. PUNDARIKAKSHA", joiningDate: "05/10/2026", color: "#059669" },
     { id: "YTC05", roll: "YTC05", name: "M. RAMU", joiningDate: "05/10/2026", color: "#2563eb" },
-    { id: "YTC06", roll: "YTC06", name: "A. VENKATA RAMANA", joiningDate: "05/10/2026", color: "#7c3aed" },
+    { id: "YTC06", roll: "YTC06", name: "A. VENKATA RAMANA", joiningDate: "05/10/2026", color: "#351cf1de" },
     { id: "YTC07", roll: "YTC07", name: "K. LOKESH KUMAR", joiningDate: "06/10/2026", color: "#ea580c" },
     { id: "YTC08", roll: "YTC08", name: "M. JOHAN", joiningDate: "06/10/2026", color: "#0891b2" },
     { id: "YTC09", roll: "YTC09", name: "J. DILIP KUMAR", joiningDate: "05/10/2026", color: "#E43D12" },
@@ -39,7 +39,7 @@ const students = [
     { id: "YTC29", roll: "YTC29", name: "K. KRISHNA BABU", joiningDate: "07/10/2026", color: "#2563eb" },
     { id: "YTC30", roll: "YTC30", name: "V. Santosh kumar", joiningDate: "08/10/2026", color: "#7c3aed" },
     { id: "YTC31", roll: "YTC31", name: "K. Bhanu prasad", joiningDate: "08/10/2026", color: "#ea580c" },
-    { id: "YTC32", roll: "YTC32", name: "P. Deva Prathap", joiningDate: "08/10/2026", color: "#0891b2" },
+    { id: "YTC32", roll: "YTC32", name: "P. Deva Prathap", joiningDate: "08/10/2026", color: "#0d657be7" },
     { id: "YTC33", roll: "YTC33", name: "S. Ganesh", joiningDate: "09/10/2026", color: "#E43D12" },
     { id: "YTC34", roll: "YTC34", name: "K. Harshan kumar", joiningDate: "13/10/2026", color: "#D6536D" },
     { id: "YTC35", roll: "YTC35", name: "K. Srinu", joiningDate: "13/10/2026", color: "#EFB11D" },
@@ -56,7 +56,7 @@ const students = [
     { id: "YTC46", roll: "YTC46", name: "P. Jayaram", joiningDate: "26/10/2026", color: "#7c3aed" }
 ];
 
-const STORAGE_KEY = "ytc_attendance_records_v2";
+const STORAGE_KEY = "ytc_attendance_records_v3";
 const SESSION_KEY = "attendease_logged_in";
 
 // Active filter state 
@@ -659,6 +659,39 @@ historyButton.addEventListener("click", openHistoryModal);
 closeHistoryBtn.addEventListener("click", closeHistoryModal);
 closeHistoryFooterBtn.addEventListener("click", closeHistoryModal);
 
+// Clickable Stat Cards (Requirements 2 & 3)
+const cardTotal = document.getElementById("cardTotal");
+const cardPresent = document.getElementById("cardPresent");
+const cardAbsent = document.getElementById("cardAbsent");
+const cardPercentage = document.getElementById("cardPercentage");
+
+// Breakdown Modal Elements (Requirement 2)
+const breakdownModal = document.getElementById("breakdownModal");
+const closeBreakdownBtn = document.getElementById("closeBreakdownBtn");
+const closeBreakdownFooterBtn = document.getElementById("closeBreakdownFooterBtn");
+const breakdownModalTitle = document.getElementById("breakdownModalTitle");
+const breakdownTableBody = document.getElementById("breakdownTableBody");
+const breakdownSearchInput = document.getElementById("breakdownSearchInput");
+const breakdownCountBadge = document.getElementById("breakdownCountBadge");
+const breakdownIconWrapper = document.getElementById("breakdownIconWrapper");
+
+// Performance Modal Elements (Requirement 3: 0-25 Poor, 26-50 Below Avg, 51-75 Above Avg, 76-100 Good)
+const performanceModal = document.getElementById("performanceModal");
+const closePerfBtn = document.getElementById("closePerfBtn");
+const closePerfFooterBtn = document.getElementById("closePerfFooterBtn");
+const perfTableBody = document.getElementById("perfTableBody");
+const perfSearchInput = document.getElementById("perfSearchInput");
+const exportPerfReportBtn = document.getElementById("exportPerfReportBtn");
+const countGoodEl = document.getElementById("countGood");
+const countAboveAvgEl = document.getElementById("countAboveAvg");
+const countBelowAvgEl = document.getElementById("countBelowAvg");
+const countPoorEl = document.getElementById("countPoor");
+const perfFilterChips = document.querySelectorAll(".perf-tabs .filter-chip");
+const legendCards = document.querySelectorAll(".legend-card");
+
+let currentBreakdownStatus = "present";
+let currentPerfFilter = "all";
+
 // Close modal when clicking outside backdrop
 historyModal.addEventListener("click", event => {
     if (event.target === historyModal) {
@@ -666,10 +699,359 @@ historyModal.addEventListener("click", event => {
     }
 });
 
-// Close modal on Escape key
+// ==========================================================================
+// Requirement 2: Present & Absent Breakdown Modal
+// ==========================================================================
+function openBreakdownModal(status) {
+    currentBreakdownStatus = status;
+    if (breakdownSearchInput) breakdownSearchInput.value = "";
+
+    // Sync table filter & scroll
+    currentFilter = status;
+    filterChips.forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.filter === status);
+    });
+    renderTable();
+
+    const isPresent = status === "present";
+    breakdownModalTitle.textContent = isPresent ? "Present Students Today" : "Absent Students Today";
+    
+    if (breakdownIconWrapper) {
+        breakdownIconWrapper.className = `modal-badge-icon ${isPresent ? "green" : "red"}`;
+        breakdownIconWrapper.innerHTML = isPresent
+            ? `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+            : `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    }
+
+    renderBreakdownTable();
+    breakdownModal.classList.remove("hidden");
+}
+
+function closeBreakdownModal() {
+    breakdownModal.classList.add("hidden");
+}
+
+function renderBreakdownTable() {
+    const dayRecords = selectedRecords();
+    const query = (breakdownSearchInput ? breakdownSearchInput.value : "").trim().toLowerCase();
+
+    const filtered = students.filter(student => {
+        const status = dayRecords[student.roll] || "unmarked";
+        if (status !== currentBreakdownStatus) return false;
+
+        if (query) {
+            return student.name.toLowerCase().includes(query) || (student.id || student.roll).toLowerCase().includes(query);
+        }
+        return true;
+    });
+
+    if (breakdownCountBadge) {
+        breakdownCountBadge.textContent = `${filtered.length} Students`;
+    }
+
+    if (filtered.length === 0) {
+        breakdownTableBody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align: center; padding: 28px; color: var(--slate-500);">
+                    No students marked as ${currentBreakdownStatus} match this search.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    breakdownTableBody.innerHTML = filtered.map(student => {
+        const initials = getInitials(student.name);
+        const isPresent = currentBreakdownStatus === "present";
+        return `
+            <tr>
+                <td class="roll-number">${student.id || student.roll}</td>
+                <td>
+                    <div class="student-profile-cell">
+                        <div class="student-avatar" style="background-color: ${student.color}">
+                            ${initials}
+                        </div>
+                        <span class="student-name">${student.name}</span>
+                    </div>
+                </td>
+                <td style="color: var(--slate-500); font-size: 0.8125rem;">
+                    ${student.joiningDate || "—"}
+                </td>
+                <td>
+                    <span class="status-badge status-${currentBreakdownStatus}">
+                        ${isPresent ? "Present" : "Absent"}
+                    </span>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+if (cardPresent) {
+    cardPresent.addEventListener("click", () => openBreakdownModal("present"));
+}
+if (cardAbsent) {
+    cardAbsent.addEventListener("click", () => openBreakdownModal("absent"));
+}
+if (cardTotal) {
+    cardTotal.addEventListener("click", () => {
+        currentFilter = "all";
+        filterChips.forEach(chip => chip.classList.toggle("active", chip.dataset.filter === "all"));
+        renderTable();
+        showToast("Showing all 46 students in roster", "info");
+        const rosterSection = document.querySelector(".roster-section");
+        if (rosterSection) {
+            rosterSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    });
+}
+
+if (closeBreakdownBtn) closeBreakdownBtn.addEventListener("click", closeBreakdownModal);
+if (closeBreakdownFooterBtn) closeBreakdownFooterBtn.addEventListener("click", closeBreakdownModal);
+if (breakdownSearchInput) breakdownSearchInput.addEventListener("input", renderBreakdownTable);
+
+breakdownModal.addEventListener("click", event => {
+    if (event.target === breakdownModal) closeBreakdownModal();
+});
+
+// ==========================================================================
+// Requirement 3: Student Attendance Percentage Levels (0-25 Poor, 26-50 Below Avg,
+//                51-75 Above Avg, 76-100 Good)
+// ==========================================================================
+function calculateStudentStats(studentId) {
+    const dates = Object.keys(records).filter(dateKey => {
+        return records[dateKey] && records[dateKey][studentId] !== undefined;
+    });
+
+    let presentCount = 0;
+    let absentCount = 0;
+
+    dates.forEach(dateKey => {
+        const st = records[dateKey][studentId];
+        if (st === "present") presentCount++;
+        if (st === "absent") absentCount++;
+    });
+
+    const totalMarked = presentCount + absentCount;
+    const percentage = totalMarked > 0 ? Math.round((presentCount / totalMarked) * 100) : 0;
+
+    let level = "poor";
+    let levelLabel = "Poor";
+    let levelClass = "perf-poor";
+    let fillClass = "fill-poor";
+
+    // Explicit Grading Criteria requested by user:
+    // 0-25 poor, 26-50 below average, 51-75 Above average, 76-100 good
+    if (percentage >= 76) {
+        level = "good";
+        levelLabel = "Good";
+        levelClass = "perf-good";
+        fillClass = "fill-good";
+    } else if (percentage >= 51) {
+        level = "above-avg";
+        levelLabel = "Above Average";
+        levelClass = "perf-above-avg";
+        fillClass = "fill-above-avg";
+    } else if (percentage >= 26) {
+        level = "below-avg";
+        levelLabel = "Below Average";
+        levelClass = "perf-below-avg";
+        fillClass = "fill-below-avg";
+    } else {
+        level = "poor";
+        levelLabel = "Poor";
+        levelClass = "perf-poor";
+        fillClass = "fill-poor";
+    }
+
+    return {
+        totalDays: totalMarked,
+        presentDays: presentCount,
+        absentDays: absentCount,
+        percentage,
+        level,
+        levelLabel,
+        levelClass,
+        fillClass
+    };
+}
+
+function openPerformanceModal() {
+    currentPerfFilter = "all";
+    if (perfSearchInput) perfSearchInput.value = "";
+    perfFilterChips.forEach(chip => chip.classList.toggle("active", chip.dataset.perf === "all"));
+
+    updatePerfSummaryCounts();
+    renderPerformanceTable();
+    performanceModal.classList.remove("hidden");
+}
+
+function closePerformanceModal() {
+    performanceModal.classList.add("hidden");
+}
+
+function updatePerfSummaryCounts() {
+    let good = 0, aboveAvg = 0, belowAvg = 0, poor = 0;
+
+    students.forEach(student => {
+        const stats = calculateStudentStats(student.id || student.roll);
+        if (stats.level === "good") good++;
+        else if (stats.level === "above-avg") aboveAvg++;
+        else if (stats.level === "below-avg") belowAvg++;
+        else poor++;
+    });
+
+    if (countGoodEl) countGoodEl.textContent = `${good} Students`;
+    if (countAboveAvgEl) countAboveAvgEl.textContent = `${aboveAvg} Students`;
+    if (countBelowAvgEl) countBelowAvgEl.textContent = `${belowAvg} Students`;
+    if (countPoorEl) countPoorEl.textContent = `${poor} Students`;
+}
+
+function renderPerformanceTable() {
+    const query = (perfSearchInput ? perfSearchInput.value : "").trim().toLowerCase();
+
+    const studentStatsList = students.map(student => {
+        const stats = calculateStudentStats(student.id || student.roll);
+        return { student, ...stats };
+    });
+
+    const filtered = studentStatsList.filter(item => {
+        if (currentPerfFilter !== "all" && item.level !== currentPerfFilter) {
+            return false;
+        }
+
+        if (query) {
+            const matchesName = item.student.name.toLowerCase().includes(query);
+            const matchesId = (item.student.id || item.student.roll).toLowerCase().includes(query);
+            return matchesName || matchesId;
+        }
+
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        perfTableBody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 28px; color: var(--slate-500);">
+                    No students match the selected filter criteria.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    perfTableBody.innerHTML = filtered.map(item => {
+        const initials = getInitials(item.student.name);
+        return `
+            <tr>
+                <td class="roll-number">${item.student.id || item.student.roll}</td>
+                <td>
+                    <div class="student-profile-cell">
+                        <div class="student-avatar" style="background-color: ${item.student.color}">
+                            ${initials}
+                        </div>
+                        <div class="student-info-group">
+                            <span class="student-name">${item.student.name}</span>
+                            <span class="student-joining-date">Joined: ${item.student.joiningDate || "—"}</span>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <strong>${item.presentDays}</strong> / ${item.totalDays} days
+                </td>
+                <td>
+                    <div class="perf-rate-cell">
+                        <div class="perf-progress-track">
+                            <div class="perf-progress-fill ${item.fillClass}" style="width: ${item.percentage}%;"></div>
+                        </div>
+                        <strong>${item.percentage}%</strong>
+                    </div>
+                </td>
+                <td>
+                    <span class="perf-badge ${item.levelClass}">
+                        ${item.levelLabel}
+                    </span>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+if (cardPercentage) {
+    cardPercentage.addEventListener("click", openPerformanceModal);
+}
+
+if (closePerfBtn) closePerfBtn.addEventListener("click", closePerformanceModal);
+if (closePerfFooterBtn) closePerfFooterBtn.addEventListener("click", closePerformanceModal);
+if (perfSearchInput) perfSearchInput.addEventListener("input", renderPerformanceTable);
+
+perfFilterChips.forEach(chip => {
+    chip.addEventListener("click", () => {
+        perfFilterChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentPerfFilter = chip.dataset.perf;
+        renderPerformanceTable();
+    });
+});
+
+legendCards.forEach(card => {
+    card.addEventListener("click", () => {
+        const tier = card.dataset.filterTier;
+        perfFilterChips.forEach(c => c.classList.toggle("active", c.dataset.perf === tier));
+        currentPerfFilter = tier;
+        renderPerformanceTable();
+    });
+});
+
+performanceModal.addEventListener("click", event => {
+    if (event.target === performanceModal) closePerformanceModal();
+});
+
+// Export Performance Report CSV
+if (exportPerfReportBtn) {
+    exportPerfReportBtn.addEventListener("click", () => {
+        const studentStatsList = students.map(student => {
+            const stats = calculateStudentStats(student.id || student.roll);
+            return [
+                student.id || student.roll,
+                student.name,
+                student.joiningDate || "-",
+                `${stats.presentDays}/${stats.totalDays}`,
+                `${stats.percentage}%`,
+                stats.levelLabel
+            ];
+        });
+
+        const rows = [
+            ["Portal", "YTC Attendance Portal - Pedabayalu", "Report", "Student Attendance Performance Levels"],
+            ["Grading Criteria", "0-25% Poor | 26-50% Below Average | 51-75% Above Average | 76-100% Good"],
+            [],
+            ["Student ID", "Student Name", "Joining Date", "Present / Total Days", "Attendance %", "Performance Level"],
+            ...studentStatsList
+        ];
+
+        const csvContent = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = `attendance-performance-report-YTC-${localDateString()}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+
+        showToast("Performance Report CSV downloaded!", "success");
+    });
+}
+
+// Close modals on Escape key
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !historyModal.classList.contains("hidden")) {
-        closeHistoryModal();
+    if (event.key === "Escape") {
+        if (!historyModal.classList.contains("hidden")) closeHistoryModal();
+        if (!breakdownModal.classList.contains("hidden")) closeBreakdownModal();
+        if (!performanceModal.classList.contains("hidden")) closePerformanceModal();
     }
 });
 
@@ -677,35 +1059,112 @@ document.addEventListener("keydown", event => {
 // Pre-populate Sample Demo Records (if first visit)
 // ==========================================================================
 function seedInitialDataIfEmpty() {
-    const todayStr = localDateString();
+    const today = new Date();
+    const todayStr = localDateString(today);
     
-    // If no records at all exist, seed a realistic demonstration for today and yesterday
+    // If no records at all exist, seed a realistic multi-day demonstration
+    // across all 4 performance tiers (Good, Above Average, Below Average, Poor)
     if (Object.keys(records).length === 0) {
-        const yesterday = new Date();
-        yesterday.setDate(yesterday.getDate() - 1);
-        const yestStr = localDateString(yesterday);
-
-        records[todayStr] = {};
-        records[yestStr] = {};
-
-        students.forEach((student, index) => {
-            // Seed today: 38 present, 5 absent, 3 pending unmarked
-            if (index < 38) {
-                records[todayStr][student.roll] = "present";
-            } else if (index < 43) {
-                records[todayStr][student.roll] = "absent";
+        const sampleDates = [];
+        for (let i = 12; i >= 0; i--) {
+            const d = new Date(today);
+            d.setDate(today.getDate() - i);
+            if (d.getDay() !== 0 && d.getDay() !== 6) { // Weekdays only
+                sampleDates.push(localDateString(d));
             }
-            // Seed yesterday: 41 present, 5 absent
-            if (index < 41) {
-                records[yestStr][student.roll] = "present";
-            } else {
-                records[yestStr][student.roll] = "absent";
-            }
+        }
+
+        sampleDates.forEach((dateStr, dateIdx) => {
+            records[dateStr] = {};
+            const isToday = (dateStr === todayStr);
+
+            students.forEach((student, sIdx) => {
+                const sId = student.id || student.roll;
+                if (isToday) {
+                    if (sIdx < 38) {
+                        records[dateStr][sId] = "present";
+                    } else if (sIdx < 43) {
+                        records[dateStr][sId] = "absent";
+                    }
+                } else {
+                    // Seed historical performance tiers:
+                    // sIdx 0-33: Good (76% - 100%)
+                    // sIdx 34-39: Above Average (51% - 75%)
+                    // sIdx 40-43: Below Average (26% - 50%)
+                    // sIdx 44-45: Poor (0% - 25%)
+                    if (sIdx <= 33) {
+                        records[dateStr][sId] = (dateIdx % 6 === 0 && sIdx % 3 === 0) ? "absent" : "present";
+                    } else if (sIdx <= 39) {
+                        records[dateStr][sId] = (dateIdx % 3 === 0) ? "absent" : "present";
+                    } else if (sIdx <= 43) {
+                        records[dateStr][sId] = (dateIdx % 2 === 0) ? "absent" : "present";
+                    } else {
+                        records[dateStr][sId] = (dateIdx % 4 === 0) ? "present" : "absent";
+                    }
+                }
+            });
         });
 
         saveRecords();
     }
 }
+
+// ==========================================================================
+// Theme Management (Campus Palette, Dark Charcoal, Sky Light Blue)
+// ==========================================================================
+const THEME_STORAGE_KEY = "ytc_attendance_theme";
+const themeMenuBtn = document.getElementById("themeMenuBtn");
+const themeMenu = document.getElementById("themeMenu");
+const themeBtnText = document.getElementById("themeBtnText");
+const themeOptions = document.querySelectorAll(".theme-option");
+
+const themeLabels = {
+    campus: "Campus Theme",
+    dark: "Dark Charcoal",
+    blue: "Sky Light Blue"
+};
+
+function applyTheme(themeName) {
+    if (!themeLabels[themeName]) themeName = "campus";
+    document.body.dataset.theme = themeName;
+    if (themeBtnText) themeBtnText.textContent = themeLabels[themeName];
+
+    themeOptions.forEach(opt => {
+        opt.classList.toggle("active", opt.dataset.theme === themeName);
+    });
+
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, themeName);
+    } catch (e) {
+        console.warn("Could not save theme preference:", e);
+    }
+}
+
+if (themeMenuBtn && themeMenu) {
+    themeMenuBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        themeMenu.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", event => {
+        if (!themeMenu.contains(event.target) && event.target !== themeMenuBtn) {
+            themeMenu.classList.add("hidden");
+        }
+    });
+
+    themeOptions.forEach(opt => {
+        opt.addEventListener("click", () => {
+            const chosenTheme = opt.dataset.theme;
+            applyTheme(chosenTheme);
+            themeMenu.classList.add("hidden");
+            showToast(`Theme changed to ${themeLabels[chosenTheme]}`, "info");
+        });
+    });
+}
+
+// Load saved theme (defaults to campus)
+const initialTheme = localStorage.getItem(THEME_STORAGE_KEY) || "campus";
+applyTheme(initialTheme);
 
 // ==========================================================================
 // Initialization
@@ -715,14 +1174,24 @@ seedInitialDataIfEmpty();
 
 // Check URL params for testing or direct view navigation
 const urlParams = new URLSearchParams(window.location.search);
+const requestedTheme = urlParams.get("theme");
+if (requestedTheme) {
+    applyTheme(requestedTheme);
+}
 const requestedView = urlParams.get("view");
 
-if (requestedView === "dashboard" || requestedView === "history" || sessionStorage.getItem(SESSION_KEY) === "true") {
+if (requestedView || sessionStorage.getItem(SESSION_KEY) === "true") {
     loginPage.classList.add("hidden");
     app.classList.remove("hidden");
     renderTable();
 
     if (requestedView === "history") {
         openHistoryModal();
+    } else if (requestedView === "present") {
+        openBreakdownModal("present");
+    } else if (requestedView === "absent") {
+        openBreakdownModal("absent");
+    } else if (requestedView === "perf") {
+        openPerformanceModal();
     }
 }
