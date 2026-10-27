@@ -902,6 +902,16 @@ h1, h2, h3, h4 {
     color: var(--slate-900);
 }
 
+.student-info-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.student-joining-date {
+    font-size: 0.75rem;
+    color: var(--slate-500);
+}
+
 /* ==========================================================================
    ATTENDANCE STATUS BADGES
    ========================================================================== */

@@ -39,9 +39,14 @@ The portal includes built-in demo credentials for quick evaluation:
 
 | Role | Username | Password |
 | :--- | :--- | :--- |
-| **Teacher / Instructor** | `teacher` | `teach123` |
+| **Teacher / Instructor** | `Admin@ytc` | `ytc123` |
 
 > 💡 **Tip:** A convenient **"Auto-Fill Demo Credentials"** button is provided directly on the login card for one-click access.
+
+---
+
+## 👥 Student Roster Directory (46 Students)
+The portal comes pre-loaded with the official 46-student class roster including roll numbers (`ST001` - `ST046`), full student names, and joining dates.
 
 ---
 
@@ -140,3 +145,4 @@ To upload this project to your GitHub repository:
 
 Developed for the **Student Attendance Portal** project assignment.  
 Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+

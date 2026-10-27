@@ -6,26 +6,60 @@
 const DEMO_USERNAME = "Admin@ytc";
 const DEMO_PASSWORD = "ytc123";
 
-// Default Student Roster
+// Default Student Roster (Total 46 Students)
 const students = [
-    { roll: "ST001", name: "Aarav Sharma", color: "#3b82f6" },
-    { roll: "ST002", name: "Diya Reddy", color: "#ec4899" },
-    { roll: "ST003", name: "Arjun Kumar", color: "#8b5cf6" },
-    { roll: "ST004", name: "Ananya Patel", color: "#10b981" },
-    { roll: "ST005", name: "Ishaan Rao", color: "#f59e0b" },
-    { roll: "ST006", name: "Meera Nair", color: "#06b6d4" },
-    { roll: "ST007", name: "Vihaan Gupta", color: "#6366f1" },
-    { roll: "ST008", name: "Saanvi Das", color: "#14b8a6" },
-    { roll: "ST009", name: "Aditya Verma", color: "#f97316" },
-    { roll: "ST010", name: "Kavya Raju", color: "#84cc16" },
-    { roll: "ST011", name: "Reyansh Singh", color: "#a855f7" },
-    { roll: "ST012", name: "Pooja Menon", color: "#ef4444" }
+    { roll: "ST001", name: "Ch. SHIVA RAJ", joiningDate: "05/10/2026", color: "#2563eb" },
+    { roll: "ST002", name: "B. MANOJ KUMAR", joiningDate: "05/10/2026", color: "#7c3aed" },
+    { roll: "ST003", name: "K. H. JANARDAN PADAL", joiningDate: "06/10/2026", color: "#db2777" },
+    { roll: "ST004", name: "V. PUNDARIKAKSHA", joiningDate: "05/10/2026", color: "#ea580c" },
+    { roll: "ST005", name: "M. RAMU", joiningDate: "05/10/2026", color: "#059669" },
+    { roll: "ST006", name: "A. VENKATA RAMANA", joiningDate: "05/10/2026", color: "#0891b2" },
+    { roll: "ST007", name: "K. LOKESH KUMAR", joiningDate: "06/10/2026", color: "#4f46e5" },
+    { roll: "ST008", name: "M. JOHAN", joiningDate: "06/10/2026", color: "#d97706" },
+    { roll: "ST009", name: "J. DILIP KUMAR", joiningDate: "05/10/2026", color: "#0d9488" },
+    { roll: "ST010", name: "Ch. NAGENDRA", joiningDate: "06/10/2026", color: "#65a30d" },
+    { roll: "ST011", name: "M. GIRI PRASAD", joiningDate: "06/10/2026", color: "#9333ea" },
+    { roll: "ST012", name: "V. BUCHI RAJU", joiningDate: "06/10/2026", color: "#e11d48" },
+    { roll: "ST013", name: "M. H. PRASAD", joiningDate: "06/10/2026", color: "#0284c7" },
+    { roll: "ST014", name: "K. SHIVAJI", joiningDate: "05/10/2026", color: "#16a34a" },
+    { roll: "ST015", name: "T. SIVA KUMAR", joiningDate: "05/10/2026", color: "#ca8a04" },
+    { roll: "ST016", name: "P. V. RAMESH", joiningDate: "05/10/2026", color: "#4338ca" },
+    { roll: "ST017", name: "S. DEVI CHARAN", joiningDate: "06/10/2026", color: "#be185d" },
+    { roll: "ST018", name: "P. RAM BABU", joiningDate: "05/10/2026", color: "#c2410c" },
+    { roll: "ST019", name: "V. SIMHADRI BABU", joiningDate: "05/10/2026", color: "#047857" },
+    { roll: "ST020", name: "M. S. MADHU KUMAR", joiningDate: "05/10/2026", color: "#0e7490" },
+    { roll: "ST021", name: "G. SOMESH KUMAR", joiningDate: "05/10/2026", color: "#3730a3" },
+    { roll: "ST022", name: "T. TIRUPATI KUMAR", joiningDate: "05/10/2026", color: "#b45309" },
+    { roll: "ST023", name: "P. SRAVAN", joiningDate: "05/10/2026", color: "#0f766e" },
+    { roll: "ST024", name: "V. SANTOSH KUMAR", joiningDate: "05/10/2026", color: "#4d7c0f" },
+    { roll: "ST025", name: "P. GANESH", joiningDate: "05/10/2026", color: "#7e22ce" },
+    { roll: "ST026", name: "G. JAMAN DORA", joiningDate: "06/10/2026", color: "#be123c" },
+    { roll: "ST027", name: "K. BALASUBRAMANYAM", joiningDate: "05/10/2026", color: "#0369a1" },
+    { roll: "ST028", name: "M. VARAPRASAD", joiningDate: "06/10/2026", color: "#15803d" },
+    { roll: "ST029", name: "K. KRISHNA BABU", joiningDate: "07/10/2026", color: "#a16207" },
+    { roll: "ST030", name: "V. Santosh kumar", joiningDate: "08/10/2026", color: "#312e81" },
+    { roll: "ST031", name: "K. Bhanu prasad", joiningDate: "08/10/2026", color: "#9d174d" },
+    { roll: "ST032", name: "P. Deva Prathap", joiningDate: "08/10/2026", color: "#9a3412" },
+    { roll: "ST033", name: "S. Ganesh", joiningDate: "09/10/2026", color: "#065f46" },
+    { roll: "ST034", name: "K. Harshan kumar", joiningDate: "13/10/2026", color: "#155e75" },
+    { roll: "ST035", name: "K. Srinu", joiningDate: "13/10/2026", color: "#1e1b4b" },
+    { roll: "ST036", name: "M. Sankara Rao", joiningDate: "16/10/2026", color: "#78350f" },
+    { roll: "ST037", name: "Ch. Gowri prasad Babu", joiningDate: "21/10/2026", color: "#115e59" },
+    { roll: "ST038", name: "K. Muddu krishna", joiningDate: "22/10/2026", color: "#365314" },
+    { roll: "ST039", name: "G. Arunachalam", joiningDate: "22/10/2026", color: "#581c87" },
+    { roll: "ST040", name: "S. Suri Babu", joiningDate: "23/10/2026", color: "#881337" },
+    { roll: "ST041", name: "V. Mahesh babu", joiningDate: "23/10/2026", color: "#075985" },
+    { roll: "ST042", name: "P. Adivasu", joiningDate: "24/10/2026", color: "#14532d" },
+    { roll: "ST043", name: "K. Satya Sagar", joiningDate: "26/10/2026", color: "#713f12" },
+    { roll: "ST044", name: "T. Dhamesh", joiningDate: "26/10/2026", color: "#1e3a8a" },
+    { roll: "ST045", name: "B. Balaraju", joiningDate: "26/10/2026", color: "#831843" },
+    { roll: "ST046", name: "P. Jayaram", joiningDate: "26/10/2026", color: "#7c2d12" }
 ];
 
 const STORAGE_KEY = "attendease_records_v1";
 const SESSION_KEY = "attendease_logged_in";
 
-// Active filter state
+// Active filter state 
 let currentFilter = "all";
 
 // DOM Elements
@@ -129,12 +163,11 @@ function formatDate(dateString) {
 }
 
 function getInitials(name) {
-    return name
-        .split(" ")
-        .map(part => part[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase();
+    const parts = name.replace(/\./g, " ").trim().split(/\s+/);
+    if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return parts[0].slice(0, 2).toUpperCase();
 }
 
 function loadRecords() {
@@ -229,7 +262,10 @@ function renderTable() {
                             <div class="student-avatar" style="background-color: ${student.color}">
                                 ${initials}
                             </div>
-                            <span class="student-name">${student.name}</span>
+                            <div class="student-info-group">
+                                <span class="student-name">${student.name}</span>
+                                ${student.joiningDate ? `<span class="student-joining-date">Joined: ${student.joiningDate}</span>` : ""}
+                            </div>
                         </div>
                     </td>
                     <td>
@@ -540,22 +576,22 @@ exportButton.addEventListener("click", () => {
             unmarkedCount++;
         }
 
-        return [date, student.roll, student.name, status];
+        return [date, student.roll, student.name, student.joiningDate || "-", status];
     });
 
     const rate = students.length > 0 ? Math.round((presentCount / students.length) * 100) : 0;
 
     const rows = [
         ["Class", "Grade 10-A", "Date", formatDate(date)],
-        ["Roll Number", "Student Name", "Attendance Status", "Date"],
-        ...dataRows.map(r => [r[1], r[2], r[3], r[0]]),
+        ["Roll Number", "Student Name", "Joining Date", "Attendance Status", "Date"],
+        ...dataRows.map(r => [r[1], r[2], r[3], r[4], r[0]]),
         [],
-        ["SUMMARY METRICS", "", "", ""],
-        ["Total Students", students.length, "", ""],
-        ["Total Present", presentCount, "", ""],
-        ["Total Absent", absentCount, "", ""],
-        ["Pending Unmarked", unmarkedCount, "", ""],
-        ["Attendance Rate", `${rate}%`, "", ""]
+        ["SUMMARY METRICS", "", "", "", ""],
+        ["Total Students", students.length, "", "", ""],
+        ["Total Present", presentCount, "", "", ""],
+        ["Total Absent", absentCount, "", "", ""],
+        ["Pending Unmarked", unmarkedCount, "", "", ""],
+        ["Attendance Rate", `${rate}%`, "", "", ""]
     ];
 
     const csvContent = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
@@ -654,39 +690,29 @@ document.addEventListener("keydown", event => {
 function seedInitialDataIfEmpty() {
     const todayStr = localDateString();
     
-    // If no records at all exist, let's create a realistic demonstration for today and yesterday
+    // If no records at all exist, seed a realistic demonstration for today and yesterday
     if (Object.keys(records).length === 0) {
         const yesterday = new Date();
         yesterday.setDate(yesterday.getDate() - 1);
         const yestStr = localDateString(yesterday);
 
-        records[todayStr] = {
-            "ST001": "present",
-            "ST002": "present",
-            "ST003": "present",
-            "ST004": "absent",
-            "ST005": "present",
-            "ST006": "present",
-            "ST007": "absent",
-            "ST008": "present",
-            "ST009": "present",
-            "ST010": "present"
-        };
+        records[todayStr] = {};
+        records[yestStr] = {};
 
-        records[yestStr] = {
-            "ST001": "present",
-            "ST002": "present",
-            "ST003": "absent",
-            "ST004": "present",
-            "ST005": "present",
-            "ST006": "present",
-            "ST007": "present",
-            "ST008": "present",
-            "ST009": "absent",
-            "ST010": "present",
-            "ST011": "present",
-            "ST012": "present"
-        };
+        students.forEach((student, index) => {
+            // Seed today: 38 present, 5 absent, 3 pending unmarked
+            if (index < 38) {
+                records[todayStr][student.roll] = "present";
+            } else if (index < 43) {
+                records[todayStr][student.roll] = "absent";
+            }
+            // Seed yesterday: 41 present, 5 absent
+            if (index < 41) {
+                records[yestStr][student.roll] = "present";
+            } else {
+                records[yestStr][student.roll] = "absent";
+            }
+        });
 
         saveRecords();
     }
