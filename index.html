@@ -10,49 +10,212 @@
 <body>
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <section id="attendancePrintSheet" class="attendance-print-sheet hidden" aria-label="Attendance printout"></section>
+    <div id="printMenu" class="print-modal hidden" role="presentation">
+        <section class="print-modal-card" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+            <div class="print-modal-header">
+                <h2 id="printModalTitle">Choose attendance to print</h2>
+                <button type="button" class="print-modal-close" aria-label="Close print options">&times;</button>
+            </div>
+            <div class="print-modal-options">
+                <button type="button" data-print-filter="all">Present &amp; Absent</button>
+                <button type="button" data-print-filter="present">Only Present</button>
+                <button type="button" data-print-filter="absent">Only Absent</button>
+            </div>
+        </section>
+    </div>
 
     <!-- ========================================== -->
     <!-- ========================================== -->
     <!-- 1. LOGIN PAGE VIEW (Blended Campus Layout) -->
     <!-- ========================================== -->
     <div id="loginPage" class="login-wrapper">
-        <div class="login-layout-wrapper">
-            <!-- Left Side: Hero Blend Typography -->
-            <div class="login-hero-side">
-                <div class="hero-chip">
-                    <span class="hero-chip-dot"></span>
-                    Youth Training Center &bull; ITDA
+        <!-- Ambient Walking Students with Synchronized Elongated Shadows (Reference Motion) -->
+        <div class="campus-walkers" aria-hidden="true">
+            <!-- Student 1: Purposeful Walker with Backpack -->
+            <div class="campus-walker-unit walker-track-1">
+                <div class="walker-shadow">
+                    <svg viewBox="0 0 90 160" width="90" height="160">
+                        <g class="bob-motion">
+                            <g class="shoulder-r"><path d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                            <g class="hip-r">
+                                <path d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                <g class="knee-r"><path d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                            </g>
+                            <g class="torso-sway">
+                                <path d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                <path d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                <path d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                <ellipse cx="42" cy="18" rx="8" ry="9.5" />
+                                <path d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                            </g>
+                            <g class="hip-l">
+                                <path d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                <g class="knee-l"><path d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                            </g>
+                            <g class="shoulder-l"><path d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                        </g>
+                    </svg>
                 </div>
-                <h1 class="hero-blend-title">PEDABAYALU YTC</h1>
-                <p class="hero-blend-subtitle">Digital Student Attendance & Performance Evaluation Portal</p>
-                <div class="hero-highlight-badges">
-                    <div class="highlight-badge">
-                        <span class="badge-num">46</span>
-                        <span class="badge-lbl">Enrolled Students</span>
-                    </div>
-                    <div class="highlight-badge">
-                        <span class="badge-num">100%</span>
-                        <span class="badge-lbl">Daily Tracking</span>
-                    </div>
-                    <div class="highlight-badge">
-                        <span class="badge-num">4 Tiers</span>
-                        <span class="badge-lbl">Performance Metrics</span>
-                    </div>
+                <div class="walker-figure">
+                    <svg viewBox="0 0 90 160" width="90" height="160">
+                        <g class="bob-motion">
+                            <g class="shoulder-r"><path fill="#201c18" d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                            <g class="hip-r">
+                                <path fill="#191512" d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                <g class="knee-r"><path fill="#13100e" d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                            </g>
+                            <g class="torso-sway">
+                                <path fill="#383028" d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                <path fill="#25201a" d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                <path fill="#211c17" d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                <ellipse fill="#25201a" cx="42" cy="18" rx="8" ry="9.5" />
+                                <path fill="#181411" d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                            </g>
+                            <g class="hip-l">
+                                <path fill="#221e19" d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                <g class="knee-l"><path fill="#1a1613" d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                            </g>
+                            <g class="shoulder-l"><path fill="#322a22" d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                        </g>
+                    </svg>
                 </div>
             </div>
 
-            <!-- Right Side: Frosted Glass Login Card -->
-            <div class="login-card">
-                <div class="login-header">
-                    <div class="login-institution-logo-wrap">
-                        <img src="aarohan-logo.png" alt="Aarohan Institution" class="login-institution-logo">
+            <!-- Student 2: Brisk Foreground Student -->
+            <div class="campus-walker-unit walker-track-2">
+                <div class="walker-shadow">
+                    <svg viewBox="0 0 90 160" width="90" height="160">
+                        <g class="bob-motion offset-step-1">
+                            <g class="shoulder-r"><path d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                            <g class="hip-r">
+                                <path d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                <g class="knee-r"><path d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                            </g>
+                            <g class="torso-sway">
+                                <path d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                <path d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                <path d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                <ellipse cx="42" cy="18" rx="8" ry="9.5" />
+                                <path d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                            </g>
+                            <g class="hip-l">
+                                <path d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                <g class="knee-l"><path d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                            </g>
+                            <g class="shoulder-l"><path d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                        </g>
+                    </svg>
+                </div>
+                <div class="walker-figure">
+                    <svg viewBox="0 0 90 160" width="90" height="160">
+                        <g class="bob-motion offset-step-1">
+                            <g class="shoulder-r"><path fill="#201c18" d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                            <g class="hip-r">
+                                <path fill="#191512" d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                <g class="knee-r"><path fill="#13100e" d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                            </g>
+                            <g class="torso-sway">
+                                <path fill="#383028" d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                <path fill="#25201a" d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                <path fill="#211c17" d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                <ellipse fill="#25201a" cx="42" cy="18" rx="8" ry="9.5" />
+                                <path fill="#181411" d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                            </g>
+                            <g class="hip-l">
+                                <path fill="#221e19" d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                <g class="knee-l"><path fill="#1a1613" d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                            </g>
+                            <g class="shoulder-l"><path fill="#322a22" d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="school-orbit" aria-hidden="true">
+            <div class="school-orbit-ring orbit-ring-outer">
+                <div class="orbit-item orbit-pos-top"><div class="orbit-object"><span class="orbit-icon">📚</span><span class="orbit-label">BOOKS</span></div></div>
+                <div class="orbit-item orbit-pos-right"><div class="orbit-object"><span class="orbit-icon">💻</span><span class="orbit-label">LAPTOP</span></div></div>
+                <div class="orbit-item orbit-pos-bottom"><div class="orbit-object"><span class="orbit-icon">🪪</span><span class="orbit-label">STUDENT ID</span></div></div>
+                <div class="orbit-item orbit-pos-left"><div class="orbit-object"><span class="orbit-icon">🖍️</span><span class="orbit-label">MARKER</span></div></div>
+            </div>
+            <div class="school-orbit-ring orbit-ring-middle">
+                <div class="orbit-item orbit-pos-top"><div class="orbit-object"><span class="orbit-icon">💻</span><span class="orbit-label">LAPTOP</span></div></div>
+                <div class="orbit-item orbit-pos-right"><div class="orbit-object"><span class="orbit-icon">🪪</span><span class="orbit-label">STUDENT ID</span></div></div>
+                <div class="orbit-item orbit-pos-bottom"><div class="orbit-object"><span class="orbit-icon">📚</span><span class="orbit-label">BOOKS</span></div></div>
+                <div class="orbit-item orbit-pos-left"><div class="orbit-object"><span class="orbit-icon">🖍️</span><span class="orbit-label">MARKER</span></div></div>
+            </div>
+            <div class="school-orbit-ring orbit-ring-inner">
+                <div class="orbit-item orbit-pos-top"><div class="orbit-object"><span class="orbit-icon">🪪</span><span class="orbit-label">STUDENT ID</span></div></div>
+                <div class="orbit-item orbit-pos-right"><div class="orbit-object"><span class="orbit-icon">📚</span><span class="orbit-label">BOOKS</span></div></div>
+                <div class="orbit-item orbit-pos-bottom"><div class="orbit-object"><span class="orbit-icon">🖍️</span><span class="orbit-label">MARKER</span></div></div>
+                <div class="orbit-item orbit-pos-left"><div class="orbit-object"><span class="orbit-icon">💻</span><span class="orbit-label">LAPTOP</span></div></div>
+            </div>
+        </div>
+
+        <div class="login-layout-wrapper">
+            <!-- Sun-Ring Radiant Entrance Halo -->
+            <div class="sun-rings-container" aria-hidden="true">
+                <div class="sun-ring-glow"></div>
+                <div class="sun-ring ring-outer"></div>
+                <div class="sun-ring ring-mid"></div>
+                <div class="sun-ring ring-inner"></div>
+            </div>
+
+            <div class="login-card" id="loginCard">
+                <!-- Smart Attendance Verification Loader Overlay -->
+                <div id="loginVerificationOverlay" class="login-verification-overlay hidden" aria-live="polite">
+                    <div class="verification-box">
+                        <div class="verification-visual">
+                            <svg class="verify-ring-svg" viewBox="0 0 100 100" width="88" height="88">
+                                <circle class="verify-ring-bg" cx="50" cy="50" r="42" fill="none" stroke="rgba(228, 61, 18, 0.15)" stroke-width="4" />
+                                <circle class="verify-ring-pulse" cx="50" cy="50" r="42" fill="none" stroke="url(#verifyGrad)" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="66" stroke-linecap="round" />
+                                <defs>
+                                    <linearGradient id="verifyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#EFB11D" />
+                                        <stop offset="100%" stop-color="#E43D12" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="verify-center-icon" id="verifyCenterIcon">
+                                <svg class="icon-scan" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a10 10 0 0 0-7.07 17.07L12 22l7.07-2.93A10 10 0 0 0 12 2z"/>
+                                    <circle cx="12" cy="11" r="3"/>
+                                    <path d="M12 14v3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="verification-texts">
+                            <h3 class="verify-title" id="verifyStatusTitle">Smart Attendance Verification</h3>
+                            <p class="verify-subtitle" id="verifyStatusStep">Authenticating instructor credentials...</p>
+                        </div>
+
+                        <div class="verify-progress-bar-track">
+                            <div class="verify-progress-bar-fill" id="verifyProgressFill"></div>
+                        </div>
+
+                        <div class="verify-steps-pills">
+                            <span class="step-pill active" id="stepPill1">1. Auth</span>
+                            <span class="step-pill" id="stepPill2">2. Registry</span>
+                            <span class="step-pill" id="stepPill3">3. Verified</span>
+                        </div>
                     </div>
-                    <h2 class="portal-title">Teacher Sign In</h2>
-                    <p class="portal-subtitle">Aarohan Institution &bull; Pedabayalu</p>
+                </div>
+
+                <div class="login-header stagger-item" style="--stagger-index: 1;">
+                    <div class="login-institution-logo-wrap">
+                        <span class="login-logo-image-wrap">
+                            <img src="aarohan-logo.png" alt="Aarohan Institution" class="login-institution-logo">
+                        </span>
+                    </div>
+                    <!-- <h2 class="portal-title">Aarohan Institution</h2> -->
+                    <p class="portal-subtitle">Pedabayalu YTC</p>
                 </div>
 
                 <form id="loginForm" class="login-form" novalidate>
-                    <div class="form-group">
+                    <div class="form-group stagger-item" style="--stagger-index: 2;">
                         <label for="username">Username</label>
                         <div class="input-with-icon">
                             <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
@@ -63,7 +226,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group stagger-item" style="--stagger-index: 3;">
                         <label for="password">Password</label>
                         <div class="input-with-icon">
                             <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
@@ -80,42 +243,63 @@
                         </div>
                     </div>
 
+                    <div class="login-form-links login-forgot-link stagger-item" style="--stagger-index: 4;">
+                        <span>Forgot password?</span>
+                    </div>
+
                     <div id="loginError" class="login-error" role="alert"></div>
 
-                    <button type="submit" id="loginBtn" class="btn btn-primary btn-block">
-                        <span>Sign In to Portal</span>
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <button type="submit" id="loginBtn" class="btn btn-primary btn-block stagger-item" style="--stagger-index: 5;">
+                        <span id="loginBtnText">Sign In to Portal</span>
+                        <svg id="loginBtnArrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
                     </button>
                 </form>
+                <p class="login-register-link stagger-item" style="--stagger-index: 6;">Don't have an account? <span>Register</span></p>
             </div>
         </div>
+        <p class="login-copyright">YTC Pedabayalu &copy; 2026 - All Rights are Reserved</p>
     </div>
 
     <!-- ========================================== -->
     <!-- 2. MAIN APPLICATION (DASHBOARD)            -->
     <!-- ========================================== -->
     <div id="app" class="app-layout hidden">
+        <!-- Liquid Glass Background Ambient Glow Blobs (Requirement 1) -->
+        <div class="liquid-glass-glow-blobs" aria-hidden="true">
+            <div class="glow-blob blob-orange"></div>
+            <div class="glow-blob blob-teal"></div>
+            <div class="glow-blob blob-amber"></div>
+            <div class="glow-blob blob-green-teal"></div>
+        </div>
+
         <!-- Top Navigation Bar -->
         <header class="app-header">
             <div class="header-container">
                 <div class="brand-group">
                     <img src="aarohan-logo.png" alt="Aarohan Institution" class="brand-institution-logo">
-                    <div>
+                    <div class="brand-text-block">
                         <h1 class="brand-title">YTC Attendance Portal</h1>
                         <span class="class-label">Pedabayalu &bull; Total Enrolled: <strong id="headerTotalCount">46 Students</strong></span>
                     </div>
                 </div>
 
                 <div class="header-actions">
+                    <div class="teacher-profile" aria-label="Instructor: Dinesh">
+                        <img src="teacher-avatar.png" alt="" class="avatar-circle" aria-hidden="true">
+                        <div class="teacher-info">
+                            <span class="teacher-role">Instructor</span>
+                            <span class="teacher-name">Dinesh</span>
+                        </div>
+                    </div>
                     <button type="button" id="newJoinerBtn" class="btn btn-new-joiner" title="Enroll New Student">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
-                        <span>+ New Join</span>
+                        <span>New Join</span>
                     </button>
                     <button id="historyButton" class="btn btn-history" title="View attendance records for previous dates">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
@@ -139,25 +323,6 @@
         <main class="main-content">
             <!-- Date Selection & Status Bar -->
             <section class="date-bar card">
-                <div class="date-left">
-                    <div class="date-input-group">
-                        <label for="attendanceDate" class="date-label">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <line x1="16" y1="2" x2="16" y2="6"/>
-                                <line x1="8" y1="2" x2="8" y2="6"/>
-                                <line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                            <span>Attendance Date:</span>
-                        </label>
-                        <input type="date" id="attendanceDate" class="date-input" aria-label="Select attendance date">
-                    </div>
-                    <div class="quick-date-buttons">
-                        <button type="button" id="todayBtn" class="btn btn-xs btn-outline">Today</button>
-                        <button type="button" id="yesterdayBtn" class="btn btn-xs btn-outline">Yesterday</button>
-                    </div>
-                </div>
-
                 <div class="date-right">
                     <span id="selectedDateLabel" class="current-date-badge">Records for Today</span>
                     <span id="saveIndicator" class="save-status">
@@ -166,6 +331,41 @@
                     </span>
                 </div>
             </section>
+
+            <div class="header-date-controls" aria-label="Attendance date shortcuts">
+                <label for="attendanceDate" class="header-date-picker">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <span>Attendance</span>
+                    <input type="date" id="attendanceDate" class="date-input" aria-label="Select attendance date">
+                </label>
+                <details class="session-dropdown">
+                    <summary class="session-dropdown-toggle" aria-label="Choose attendance session">
+                        <span id="activeSessionLabel">Morning</span>
+                        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true"><path d="m5 7 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </summary>
+                    <div class="session-dropdown-menu" role="group" aria-label="Attendance session">
+                        <button type="button" class="session-option selected" data-session="morning" aria-pressed="true">Morning</button>
+                        <button type="button" class="session-option" data-session="afternoon" aria-pressed="false">Afternoon</button>
+                        <button type="button" class="session-option" data-session="evening" aria-pressed="false">Evening</button>
+                    </div>
+                </details>
+                <button type="button" id="todayBtn" class="btn btn-xs btn-outline">Today</button>
+                <button type="button" id="yesterdayBtn" class="btn btn-xs btn-outline">Yesterday</button>
+                <button type="button" id="studentLeaderboardBtn" class="btn student-leaderboard-trigger" title="View student performance leaderboard" aria-haspopup="dialog" aria-controls="studentLeaderboardModal">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 19V9"/>
+                        <path d="M10 19V5"/>
+                        <path d="M16 19v-7"/>
+                        <path d="M22 19H2"/>
+                    </svg>
+                    <span>Student Leaderboard</span>
+                </button>
+            </div>
 
             <!-- Dashboard Stats Summary -->
             <section class="stats-grid" aria-label="Attendance Statistics">
@@ -180,8 +380,10 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Total Students</span>
-                        <h2 class="stat-value" id="totalStudents">0</h2>
+                        <div class="stat-heading">
+                            <span class="stat-label">Total Students</span>
+                            <h2 class="stat-value" id="totalStudents">0</h2>
+                        </div>
                         <span class="stat-subtext">Registered in Roster</span>
                         <span class="stat-click-hint">Show all students &rarr;</span>
                     </div>
@@ -196,8 +398,10 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Present</span>
-                        <h2 class="stat-value text-present" id="presentCount">0</h2>
+                        <div class="stat-heading">
+                            <span class="stat-label">Present</span>
+                            <h2 class="stat-value text-present" id="presentCount">0</h2>
+                        </div>
                         <span class="stat-subtext">Students in Class</span>
                         <span class="stat-click-hint">Click to view present list &rarr;</span>
                     </div>
@@ -213,8 +417,10 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Absent</span>
-                        <h2 class="stat-value text-absent" id="absentCount">0</h2>
+                        <div class="stat-heading">
+                            <span class="stat-label">Absent</span>
+                            <h2 class="stat-value text-absent" id="absentCount">0</h2>
+                        </div>
                         <span class="stat-subtext">Students Missing</span>
                         <span class="stat-click-hint">Click to view absent list &rarr;</span>
                     </div>
@@ -287,13 +493,23 @@
                             </button>
                         </div>
 
-                        <!-- Reset Button (Bonus Challenge 2) -->
-                        <button type="button" id="resetButton" class="btn btn-sm btn-outline-warning" title="Reset attendance for selected date">
+                        <button type="button" id="resetButton" class="btn btn-sm btn-outline-warning" title="Reset attendance for the selected date">
                             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
                             </svg>
                             <span>Reset</span>
                         </button>
+
+                        <div class="print-dropdown">
+                            <button type="button" id="printMenuToggle" class="btn btn-sm btn-secondary" aria-haspopup="dialog" aria-expanded="false" aria-controls="printMenu">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 6 2 18 2 18 9"/>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                                    <rect x="6" y="14" width="12" height="8"/>
+                                </svg>
+                                <span>Print</span>
+                            </button>
+                        </div>
 
                         <!-- CSV Download Button (Bonus Challenge 4) -->
                         <button type="button" id="exportButton" class="btn btn-sm btn-primary" title="Export attendance to CSV">
@@ -304,18 +520,113 @@
                             </svg>
                             <span>Export CSV</span>
                         </button>
+
+                    </div>
+                </div>
+
+                <!-- Shadow Walk Completion Card / Banner -->
+                <div id="shadowWalkCompleteCard" class="shadow-walk-complete-card hidden" role="alert">
+                    <div class="complete-card-content">
+                        <div class="complete-badge-icon">🎉</div>
+                        <div class="complete-text-group">
+                            <h4 class="complete-title">Shadow Walk Attendance Completed!</h4>
+                            <p class="complete-subtext" id="completeSummaryText">
+                                Target sequence finished: <strong>YTC01</strong> (Present ✓), <strong>YTC02</strong> (Absent ✕), <strong>YTC03</strong> (Present ✓). All counts saved.
+                            </p>
+                        </div>
+                        <div class="complete-actions">
+                            <button type="button" id="completeNextBtn" class="btn btn-xs btn-outline">Next Students &rarr;</button>
+                            <button type="button" id="completeResetBtn" class="btn btn-xs btn-outline-warning">Restart Sequence</button>
+                            <button type="button" id="completeCloseBtn" class="btn btn-xs btn-primary">Done</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Student Table (Requirement 3) -->
-                <div class="table-container">
+                <div class="table-container" id="tableContainer">
+                    <!-- Shadow Walk Interactive Track (Avatar, Footprints, Particle Bursts, Floating Badges) -->
+                    <div id="shadowWalkTrack" class="shadow-walk-track" aria-hidden="true">
+                        <!-- Dynamic Footprints Layer -->
+                        <div id="footprintsLayer" class="footprints-layer"></div>
+
+                        <!-- Particle Bursts Layer -->
+                        <div id="particleLayer" class="particle-layer"></div>
+
+                        <!-- 2D Cartoon Student Walker Avatar with Backpack & Ground Cast Shadow -->
+                        <div id="walkerAvatar" class="walker-avatar is-idle hidden">
+                            <!-- Ground Shadow -->
+                            <div class="avatar-shadow-wrap">
+                                <svg viewBox="0 0 70 24" class="avatar-ground-shadow-svg">
+                                    <ellipse cx="35" cy="12" rx="22" ry="5.5" class="shadow-ellipse" fill="rgba(20, 20, 26, 0.42)" />
+                                </svg>
+                            </div>
+                            <!-- 2D Cartoon Student Figure -->
+                            <div class="avatar-student-figure">
+                                <svg viewBox="0 0 60 84" width="54" height="74" class="student-svg">
+                                    <!-- Left Leg (Behind) -->
+                                    <g class="limb leg-back">
+                                        <rect x="22" y="44" width="6" height="18" rx="3" fill="#1e293b" />
+                                        <path d="M20 60 L30 60 C31 60, 31 63, 29 63 L19 63 Z" fill="#ffffff" stroke="#10b981" stroke-width="1.2" />
+                                    </g>
+                                    <!-- Left Arm (Behind) -->
+                                    <g class="limb arm-back">
+                                        <rect x="18" y="27" width="5" height="15" rx="2.5" fill="#c2410c" />
+                                        <circle cx="20.5" cy="42" r="3" fill="#fed7aa" />
+                                    </g>
+                                    <!-- Backpack (Mounted on Back) -->
+                                    <g class="backpack-group">
+                                        <rect x="7" y="24" width="14" height="22" rx="4" fill="#EFB11D" stroke="#b45309" stroke-width="1.5" />
+                                        <rect x="9" y="32" width="10" height="11" rx="2.5" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+                                        <path d="M10 28 h8" stroke="#92400e" stroke-width="1.2" stroke-linecap="round" />
+                                        <path d="M12 24 C12 20, 16 20, 16 24" fill="none" stroke="#b45309" stroke-width="1.8" />
+                                        <circle cx="8" cy="35" r="1.5" fill="#ffffff" />
+                                    </g>
+                                    <!-- Torso / Jacket -->
+                                    <g class="torso-group">
+                                        <path d="M17 23 C17 21, 33 21, 35 23 C36 30, 36 41, 34 45 C32 46, 18 46, 17 45 Z" fill="#E43D12" stroke="#9a3412" stroke-width="1.2" />
+                                        <line x1="26" y1="23" x2="26" y2="44" stroke="#fed7aa" stroke-width="1.4" stroke-dasharray="2 1" />
+                                        <path d="M19 23 Q20 33 18 43" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" />
+                                        <path d="M30 23 Q31 33 30 43" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" />
+                                        <polygon points="26,27 22,23 30,23" fill="#ffffff" />
+                                    </g>
+                                    <!-- Right Leg (Front) -->
+                                    <g class="limb leg-front">
+                                        <rect x="27" y="44" width="6.5" height="19" rx="3" fill="#334155" />
+                                        <path d="M25 61 L36 61 C37.5 61, 37.5 64.5, 35 64.5 L24 64.5 Z" fill="#ffffff" stroke="#10b981" stroke-width="1.4" />
+                                        <line x1="28" y1="62.5" x2="33" y2="62.5" stroke="#10b981" stroke-width="1.2" />
+                                    </g>
+                                    <!-- Head & Face -->
+                                    <g class="head-group">
+                                        <rect x="23" y="19" width="6" height="5" fill="#fbd5b5" rx="1" />
+                                        <circle cx="26" cy="14" r="8" fill="#fed7aa" stroke="#fba772" stroke-width="0.8" />
+                                        <circle cx="20" cy="15" r="2" fill="#fed7aa" />
+                                        <circle cx="29" cy="13.5" r="1.3" fill="#1e293b" />
+                                        <circle cx="29.4" cy="13.1" r="0.4" fill="#ffffff" />
+                                        <path d="M28 17 Q30 18.5 32 17" fill="none" stroke="#991b1b" stroke-width="1.2" stroke-linecap="round" />
+                                        <ellipse cx="28.5" cy="16" rx="2" ry="1.2" fill="rgba(244, 63, 94, 0.4)" />
+                                        <path d="M18 13 C18 6, 32 6, 34 11 C32 11, 30 9, 25 9 C20 9, 18 13, 18 13 Z" fill="#292524" />
+                                        <path d="M24 8 C27 5, 34 6, 36 9 L41 10 C41 10, 38 8, 33 7 Z" fill="#EFB11D" stroke="#d97706" stroke-width="0.8" />
+                                    </g>
+                                    <!-- Right Arm (Front) -->
+                                    <g class="limb arm-front">
+                                        <rect x="27" y="27" width="5.5" height="16" rx="2.8" fill="#E43D12" stroke="#9a3412" stroke-width="1" />
+                                        <circle cx="29.5" cy="43" r="3.2" fill="#fed7aa" stroke="#fba772" stroke-width="0.8" />
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badges Layer (PRESENT ✓ or ABSENT ✕) -->
+                        <div id="floatingBadgeLayer" class="floating-badge-layer"></div>
+                    </div>
+
                     <table class="student-table" aria-label="Student Attendance List">
                         <thead>
                             <tr>
                                 <th scope="col" class="th-roll">Student ID</th>
                                 <th scope="col" class="th-name">Student Name</th>
                                 <th scope="col" class="th-status">Attendance Status</th>
-                                <th scope="col" class="th-action">Mark Attendance</th>
+                                <th scope="col" class="th-action">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="studentTableBody">
@@ -337,6 +648,8 @@
                         <button type="button" id="resetFilterBtn" class="btn btn-sm btn-secondary">Clear Filters</button>
                     </div>
                 </div>
+
+
             </section>
         </main>
     </div>
@@ -533,6 +846,65 @@
         </div>
     </div>
 
+    <div id="studentLeaderboardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studentLeaderboardTitle">
+        <section class="modal-card modal-card-lg student-leaderboard-card">
+            <div class="modal-header student-leaderboard-header">
+                <div>
+                    <p class="student-dashboard-eyebrow">CLASS PERFORMANCE</p>
+                    <h2 id="studentLeaderboardTitle">Student Leaderboard</h2>
+                    <p class="student-leaderboard-subtitle">Compare student progress across attendance, performance, activity, and projects.</p>
+                </div>
+                <button type="button" id="closeStudentLeaderboardBtn" class="modal-close-btn" aria-label="Close student leaderboard">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="leaderboard-summary" aria-live="polite">
+                    <div class="leaderboard-summary-card">
+                        <span>Students ranked</span>
+                        <strong id="leaderboardStudentCount">0</strong>
+                    </div>
+                    <div class="leaderboard-summary-card">
+                        <span>Students assessed</span>
+                        <strong id="leaderboardAssessedCount">0</strong>
+                    </div>
+                    <div class="leaderboard-summary-card">
+                        <span>Class average</span>
+                        <strong id="leaderboardAverageScore">—</strong>
+                    </div>
+                </div>
+                <p class="leaderboard-scoring-note">Score uses available data: performance rating 40%, attendance 30%, project progress 20%, and activity 10%. Missing data is excluded and the remaining weights are adjusted.</p>
+                <div class="leaderboard-toolbar">
+                    <label class="search-box leaderboard-search-box" for="leaderboardSearchInput">
+                        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="search" id="leaderboardSearchInput" placeholder="Search students by name or ID..." aria-label="Search leaderboard">
+                    </label>
+                </div>
+                <div class="history-table-container leaderboard-table-container">
+                    <table class="history-table student-leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Rank</th>
+                                <th scope="col">Student</th>
+                                <th scope="col">Score</th>
+                                <th scope="col">Performance</th>
+                                <th scope="col">Activity</th>
+                                <th scope="col">Attendance</th>
+                                <th scope="col">Projects</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentLeaderboardTableBody"></tbody>
+                    </table>
+                    <p id="studentLeaderboardEmpty" class="leaderboard-empty hidden">No students match your search.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="closeStudentLeaderboardFooterBtn" class="btn btn-secondary">Close</button>
+            </div>
+        </section>
+    </div>
+
     <!-- ========================================== -->
     <!-- 4. NEW JOINER ADMISSION MODAL              -->
     <!-- ========================================== -->
@@ -575,7 +947,7 @@
                     <div id="newJoinerError" class="form-error hidden" role="alert"></div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary btn-enroll-student">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
                             <polyline points="20 6 9 17 4 12"/>
                         </svg>
@@ -587,7 +959,201 @@
         </div>
     </div>
 
+    <div id="newJoinerSuccessModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newJoinerSuccessTitle">
+        <div class="modal-card enrollment-success-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-badge-icon green">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </span>
+                    <h2 id="newJoinerSuccessTitle">Enrolled Successfully!</h2>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="newJoinerSuccessMessage" class="enrollment-success-message"></p>
+                <dl class="enrollment-success-details">
+                    <div><dt>Student ID</dt><dd id="newJoinerSuccessId"></dd></div>
+                    <div><dt>Student Name</dt><dd id="newJoinerSuccessName"></dd></div>
+                    <div><dt>Joining Date</dt><dd id="newJoinerSuccessDate"></dd></div>
+                </dl>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="viewEnrolledStudentBtn" class="btn btn-primary">View Student on Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="studentDashboardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studentDashboardTitle">
+        <section class="modal-card student-dashboard-card">
+            <div class="modal-header student-dashboard-header">
+                <div>
+                    <p class="student-dashboard-eyebrow">STUDENT OVERVIEW</p>
+                    <h2 id="studentDashboardTitle">Student Dashboard</h2>
+                </div>
+                <button type="button" id="closeStudentDashboardBtn" class="modal-close-btn" aria-label="Close student dashboard">&times;</button>
+            </div>
+            <form id="studentDashboardForm">
+                <div class="modal-body">
+                    <div class="student-dashboard-profile">
+                        <span id="studentDashboardAvatar" class="student-dashboard-avatar"></span>
+                        <div>
+                            <h3 id="studentDashboardName"></h3>
+                            <p><span id="studentDashboardId"></span><span class="student-dashboard-divider">•</span>Joined <span id="studentDashboardJoinDate"></span></p>
+                        </div>
+                    </div>
+                    <button type="button" id="openAssignedProjectsBtn" class="assigned-projects-button">
+                        <span class="assigned-projects-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>
+                                <path d="M3 10h18"/>
+                            </svg>
+                        </span>
+                        <span class="assigned-projects-label">Projects Assigned</span>
+                        <span id="assignedProjectsCount" class="assigned-projects-count">0</span>
+                        <svg class="assigned-projects-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                    <div class="student-dashboard-status-grid">
+                        <div class="student-dashboard-status-card project">
+                            <label for="studentProjectStatus">Project status</label>
+                            <select id="studentProjectStatus" class="form-control">
+                                <option value="Not started">Not started</option>
+                                <option value="In progress">In progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="student-dashboard-status-card activity">
+                            <label for="studentActivityStatus">Activity status</label>
+                            <select id="studentActivityStatus" class="form-control">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="On hold">On hold</option>
+                            </select>
+                        </div>
+                        <div class="student-dashboard-status-card performance">
+                            <label for="studentPerformanceStatus">Performance status</label>
+                            <select id="studentPerformanceStatus" class="form-control">
+                                <option value="Not assessed">Not assessed</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Needs improvement">Needs improvement</option>
+                                <option value="Needs attention">Needs attention</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group student-dashboard-remarks">
+                        <label for="studentRemarks">Remarks</label>
+                        <textarea id="studentRemarks" class="form-control" rows="4" maxlength="1000" placeholder="Add notes about this student's progress..."></textarea>
+                    </div>
+                    <p id="studentDashboardSaveError" class="form-error hidden" role="alert"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Details</button>
+                    <button type="button" id="cancelStudentDashboardBtn" class="btn btn-secondary">Close</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div id="assignedProjectsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assignedProjectsTitle">
+        <section class="modal-card assigned-projects-modal-card">
+            <div class="modal-header student-dashboard-header">
+                <div>
+                    <p class="student-dashboard-eyebrow">STUDENT PROJECTS</p>
+                    <h2 id="assignedProjectsTitle">Projects Assigned</h2>
+                    <p id="assignedProjectsStudentName" class="assigned-projects-student-name"></p>
+                </div>
+                <button type="button" id="closeAssignedProjectsBtn" class="modal-close-btn" aria-label="Close assigned projects">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="assigned-projects-list-heading">
+                    <h3>Project list</h3>
+                    <span id="assignedProjectsListCount" class="current-date-badge">0 projects</span>
+                </div>
+                <ol id="assignedProjectsList" class="assigned-projects-list"></ol>
+                <div id="assignedProjectsEmpty" class="assigned-projects-empty">
+                    No projects assigned yet. Add the first project below.
+                </div>
+                <form id="assignedProjectForm" class="assigned-project-form">
+                    <h3 id="assignedProjectFormTitle">Assign a project</h3>
+                    <div class="form-group">
+                        <label for="assignedProjectTitle">Project title <span class="required">*</span></label>
+                        <input type="text" id="assignedProjectTitle" class="form-control" maxlength="120" placeholder="Enter project title" required>
+                    </div>
+                    <div class="assigned-project-date-grid">
+                        <div class="form-group">
+                            <label for="assignedProjectDate">Assigned date <span class="required">*</span></label>
+                            <input type="date" id="assignedProjectDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assignedProjectDueDate">Due date <span class="required">*</span></label>
+                            <input type="date" id="assignedProjectDueDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <p id="assignedProjectError" class="form-error hidden" role="alert"></p>
+                    <div class="assigned-project-form-actions">
+                        <button type="submit" id="saveAssignedProjectBtn" class="btn btn-primary">Add Project</button>
+                        <button type="button" id="cancelEditAssignedProjectBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+                        <button type="button" id="deleteAssignedProjectBtn" class="btn btn-outline-danger hidden">Delete Project</button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="backToStudentDashboardBtn" class="btn btn-secondary">Back to Student Dashboard</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="deleteStudentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteStudentTitle">
+        <div class="modal-card delete-student-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-badge-icon red">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18"/>
+                            <path d="M8 6V4h8v2"/>
+                            <path d="m19 6-1 14H6L5 6"/>
+                            <path d="M10 11v5M14 11v5"/>
+                        </svg>
+                    </span>
+                    <h2 id="deleteStudentTitle">Delete Student</h2>
+                </div>
+                <button type="button" id="closeDeleteStudentBtn" class="modal-close-btn" aria-label="Close delete student dialog">&times;</button>
+            </div>
+            <form id="deleteStudentAuthForm" novalidate>
+                <div class="modal-body">
+                    <p class="modal-description">Enter the admin username and password to continue.</p>
+                    <div class="form-group">
+                        <label for="deleteAdminUsername">Admin username</label>
+                        <input type="text" id="deleteAdminUsername" class="form-control" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deleteAdminPassword">Admin password</label>
+                        <input type="password" id="deleteAdminPassword" class="form-control" autocomplete="current-password" required>
+                    </div>
+                    <div id="deleteStudentAuthError" class="form-error hidden" role="alert"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Continue</button>
+                    <button type="button" id="cancelDeleteStudentBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+            <div id="deleteStudentConfirmation" class="hidden">
+                <div class="modal-body">
+                    <p id="deleteStudentConfirmText" class="delete-student-confirm-text"></p>
+                    <p class="modal-description">This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="confirmDeleteStudentBtn" class="btn btn-outline-danger">Yes, delete</button>
+                    <button type="button" id="keepStudentBtn" class="btn btn-secondary">No, keep student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
-

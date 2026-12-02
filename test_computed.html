@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="table-container shadow-walk-mode" id="tableContainer">
+    <table class="student-table">
+        <tr><td class="roll-number" id="testCell">YTC01</td></tr>
+    </table>
+</div>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+    const el = document.getElementById("testCell");
+    const pl = window.getComputedStyle(el).paddingLeft;
+    document.title = "RESULT_PL=" + pl;
+});
+</script>
+</body>
+</html>

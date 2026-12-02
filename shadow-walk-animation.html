@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walking Students & Shadows - Cinematic Motion Simulation</title>
+    <link rel="icon" type="image/png" href="aarohan-logo.png">
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --panel-bg: rgba(23, 26, 33, 0.85);
+            --panel-border: rgba(255, 255, 255, 0.12);
+            --text-color: #f1f3f7;
+            --text-muted: #94a3b8;
+            --accent-orange: #E43D12;
+            --accent-gold: #EFB11D;
+            
+            /* Motion Dynamics */
+            --stride-time: 0.94s;
+            --track-time: 14s;
+            --shadow-skew: -56deg;
+            --shadow-scale-y: 0.46;
+            --shadow-scale-x: 1.45;
+            --shadow-opacity: 0.65;
+            --shadow-blur: 1.4px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 28px;
+            background: rgba(15, 17, 21, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--panel-border);
+            z-index: 50;
+        }
+
+        .brand-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo-img {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-title-wrap h1 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #fff;
+        }
+
+        .brand-title-wrap span {
+            font-size: 0.8125rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            background: rgba(239, 177, 29, 0.14);
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(239, 177, 29, 0.3);
+        }
+
+        .nav-links-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-nav-primary {
+            background: linear-gradient(135deg, var(--accent-orange), #d13008);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(228, 61, 18, 0.35);
+        }
+        .btn-nav-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(228, 61, 18, 0.5);
+        }
+
+        .btn-nav-outline {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid var(--panel-border);
+        }
+        .btn-nav-outline:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* Main Viewport Container */
+        .stage-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* The Simulation Canvas Frame */
+        .viewport-canvas {
+            position: relative;
+            width: 100%;
+            max-width: 1180px;
+            height: 620px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
+            transition: background 0.6s ease;
+        }
+
+        /* Scene 1: Architectural Pavement (Reference Photo Mode) */
+        .viewport-canvas.theme-reference {
+            background: linear-gradient(135deg, #a89f92 0%, #c9c1b4 26%, #e3dccd 55%, #b9b0a1 100%);
+        }
+
+        /* Scene 2: Pedabayalu YTC Campus Entrance Pathway */
+        .viewport-canvas.theme-campus {
+            background: url("login-bg.png") center bottom / cover no-repeat;
+        }
+        .viewport-canvas.theme-campus::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(20, 14, 10, 0.15) 0%, rgba(20, 14, 10, 0.35) 70%, rgba(18, 12, 8, 0.7) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Pavement Gradients & Lighting Overlay */
+        .pavement-lighting {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .sun-ray-shaft {
+            position: absolute;
+            width: 360px;
+            height: 1800px;
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255,255,255,0.3) 25%, 
+                rgba(255,255,255,0.68) 50%, 
+                rgba(255,255,255,0.28) 75%, 
+                rgba(255,255,255,0) 100%);
+            transform: rotate(36deg);
+            top: -600px;
+            left: 280px;
+            mix-blend-mode: overlay;
+            filter: blur(2px);
+            transition: opacity 0.5s ease;
+        }
+
+        .sidewalk-curb-line {
+            position: absolute;
+            width: 120px;
+            height: 1800px;
+            background: linear-gradient(90deg, rgba(60,54,48,0.42) 0%, rgba(45,40,35,0.52) 30%, rgba(90,82,74,0.22) 100%);
+            border-left: 3px solid rgba(255,255,255,0.55);
+            border-right: 2px solid rgba(30,26,22,0.35);
+            transform: rotate(36deg);
+            top: -600px;
+            left: 920px;
+            box-shadow: -20px 0 35px rgba(0,0,0,0.25);
+            transition: opacity 0.5s ease;
+        }
+
+        .sidewalk-curb-left {
+            position: absolute;
+            width: 90px;
+            height: 1800px;
+            background: linear-gradient(90deg, rgba(50,45,40,0.38) 0%, rgba(70,64,56,0.2) 100%);
+            border-right: 3px solid rgba(255,255,255,0.4);
+            transform: rotate(36deg);
+            top: -600px;
+            left: -40px;
+            transition: opacity 0.5s ease;
+        }
+
+        .theme-campus .sun-ray-shaft { opacity: 0.4; }
+        .theme-campus .sidewalk-curb-line { opacity: 0; }
+        .theme-campus .sidewalk-curb-left { opacity: 0; }
+
+        /* Stage Runway */
+        .stage-runway {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+        }
+
+        /* Walker Unit */
+        .walker-unit {
+            position: absolute;
+            width: 90px;
+            height: 160px;
+            pointer-events: none;
+            will-change: transform, left;
+        }
+
+        /* Moving Paths */
+        .walker-1 {
+            bottom: 175px;
+            animation: walk-path-1 var(--track-time) linear infinite;
+        }
+
+        .walker-2 {
+            bottom: 270px;
+            transform: scale(0.8);
+            animation: walk-path-2 calc(var(--track-time) * 1.25) linear infinite calc(var(--track-time) * -0.45);
+        }
+
+        .walker-3 {
+            bottom: 95px;
+            transform: scale(1.18);
+            animation: walk-path-3 calc(var(--track-time) * 0.85) linear infinite calc(var(--track-time) * -0.22);
+        }
+
+        .walker-4 {
+            bottom: 215px;
+            transform: scale(0.92);
+            animation: walk-path-4 calc(var(--track-time) * 1.1) linear infinite calc(var(--track-time) * -0.7);
+        }
+
+        @keyframes walk-path-1 {
+            0%   { left: -120px; }
+            100% { left: 1240px; }
+        }
+        @keyframes walk-path-2 {
+            0%   { left: -120px; }
+            100% { left: 1240px; }
+        }
+        @keyframes walk-path-3 {
+            0%   { left: -140px; }
+            100% { left: 1260px; }
+        }
+        @keyframes walk-path-4 {
+            0%   { left: -120px; }
+            100% { left: 1240px; }
+        }
+
+        /* Paused State */
+        .paused .walker-unit,
+        .paused .walker-unit * {
+            animation-play-state: paused !important;
+        }
+
+        /* Upright Student Figure Silhouette */
+        .walker-figure {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 90px;
+            height: 160px;
+            z-index: 10;
+        }
+
+        /* Synchronized Projected Walking Shadow */
+        .walker-shadow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 90px;
+            height: 160px;
+            transform-origin: 42px 148px;
+            transform: scaleY(var(--shadow-scale-y)) skewX(var(--shadow-skew)) scaleX(var(--shadow-scale-x));
+            filter: blur(var(--shadow-blur));
+            opacity: var(--shadow-opacity);
+            z-index: 5;
+            pointer-events: none;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .walker-shadow svg path,
+        .walker-shadow svg ellipse,
+        .walker-shadow svg circle {
+            fill: #15110f !important;
+            stroke: none !important;
+        }
+
+        /* Walk Cycle Anatomy */
+        .bob-motion {
+            animation: anim-bobbing var(--stride-time) ease-in-out infinite;
+            transform-origin: 42px 148px;
+        }
+        @keyframes anim-bobbing {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(3.2px); }
+            50% { transform: translateY(-1.2px); }
+            75% { transform: translateY(3.2px); }
+        }
+
+        /* Legs */
+        .hip-l {
+            transform-origin: 42px 76px;
+            animation: anim-hip-l var(--stride-time) ease-in-out infinite;
+        }
+        .knee-l {
+            transform-origin: 42px 110px;
+            animation: anim-knee-l var(--stride-time) ease-in-out infinite;
+        }
+        .hip-r {
+            transform-origin: 42px 76px;
+            animation: anim-hip-r var(--stride-time) ease-in-out infinite;
+        }
+        .knee-r {
+            transform-origin: 42px 110px;
+            animation: anim-knee-r var(--stride-time) ease-in-out infinite;
+        }
+
+        @keyframes anim-hip-l {
+            0%   { transform: rotate(28deg); }
+            25%  { transform: rotate(5deg); }
+            50%  { transform: rotate(-26deg); }
+            75%  { transform: rotate(-6deg); }
+            100% { transform: rotate(28deg); }
+        }
+        @keyframes anim-knee-l {
+            0%   { transform: rotate(0deg); }
+            25%  { transform: rotate(28deg); }
+            50%  { transform: rotate(4deg); }
+            75%  { transform: rotate(18deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes anim-hip-r {
+            0%   { transform: rotate(-26deg); }
+            25%  { transform: rotate(-6deg); }
+            50%  { transform: rotate(28deg); }
+            75%  { transform: rotate(5deg); }
+            100% { transform: rotate(-26deg); }
+        }
+        @keyframes anim-knee-r {
+            0%   { transform: rotate(4deg); }
+            25%  { transform: rotate(18deg); }
+            50%  { transform: rotate(0deg); }
+            75%  { transform: rotate(28deg); }
+            100% { transform: rotate(4deg); }
+        }
+
+        /* Arms */
+        .shoulder-l {
+            transform-origin: 42px 38px;
+            animation: anim-arm-l var(--stride-time) ease-in-out infinite;
+        }
+        .shoulder-r {
+            transform-origin: 42px 38px;
+            animation: anim-arm-r var(--stride-time) ease-in-out infinite;
+        }
+
+        @keyframes anim-arm-l {
+            0%   { transform: rotate(-24deg); }
+            50%  { transform: rotate(24deg); }
+            100% { transform: rotate(-24deg); }
+        }
+        @keyframes anim-arm-r {
+            0%   { transform: rotate(24deg); }
+            50%  { transform: rotate(-24deg); }
+            100% { transform: rotate(24deg); }
+        }
+
+        .torso-sway {
+            transform-origin: 42px 76px;
+            animation: anim-torso-sway var(--stride-time) ease-in-out infinite;
+        }
+        @keyframes anim-torso-sway {
+            0%   { transform: rotate(1.5deg); }
+            50%  { transform: rotate(-1.5deg); }
+            100% { transform: rotate(1.5deg); }
+        }
+
+        /* Offset timings for companion walkers */
+        .offset-1 * { animation-delay: -0.32s; }
+        .offset-2 * { animation-delay: -0.68s; }
+        .offset-3 * { animation-delay: -0.15s; }
+
+        /* Floating Info Badge in Viewport */
+        .reference-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(18, 20, 24, 0.72);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 30;
+            font-size: 0.8125rem;
+            color: #e2e8f0;
+        }
+        .badge-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* Bottom Controls Bar */
+        .controls-panel {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto 30px auto;
+            background: var(--panel-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 18px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .control-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .control-btn-pill {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid var(--panel-border);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .control-btn-pill:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .control-btn-pill.active {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+            box-shadow: 0 2px 10px rgba(228, 61, 18, 0.4);
+        }
+
+        .slider-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .slider-wrap input[type="range"] {
+            -webkit-appearance: none;
+            width: 110px;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.18);
+            outline: none;
+        }
+        .slider-wrap input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(239, 177, 29, 0.6);
+        }
+
+        .slider-val {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            min-width: 38px;
+        }
+
+        @media (max-width: 768px) {
+            .viewport-canvas {
+                height: 440px;
+            }
+            .controls-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .control-group {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="top-navbar">
+        <div class="brand-title-wrap">
+            <img src="aarohan-logo.png" alt="Aarohan Institution" class="brand-logo-img">
+            <div>
+                <h1>Walking Students & Synchronized Shadows</h1>
+            </div>
+            <span>Cinematic Motion</span>
+        </div>
+        <div class="nav-links-right">
+            <a href="index.html" class="btn-nav btn-nav-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                <span>Back to Portal</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Motion Canvas -->
+    <main class="stage-wrapper">
+        <div id="viewportCanvas" class="viewport-canvas theme-reference">
+            
+            <div class="reference-badge">
+                <span class="badge-indicator"></span>
+                <span id="sceneDescription">Reference Scene: High-Contrast Pavement & Elongated Shadow</span>
+            </div>
+
+            <div class="pavement-lighting">
+                <div class="sidewalk-curb-left"></div>
+                <div class="sun-ray-shaft"></div>
+                <div class="sidewalk-curb-line"></div>
+            </div>
+
+            <!-- Runway holding animated walking students -->
+            <div id="stageRunway" class="stage-runway">
+                
+                <!-- Student 1: The Iconic Walker from Reference Image -->
+                <div class="walker-unit walker-1" id="walkerStudent1">
+                    
+                    <!-- Cast Shadow on Pavement -->
+                    <div class="walker-shadow">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r">
+                                    <path d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" />
+                                </g>
+                                <g class="hip-r">
+                                    <path d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r">
+                                        <path d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" />
+                                    </g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l">
+                                        <path d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" />
+                                    </g>
+                                </g>
+                                <g class="shoulder-l">
+                                    <path d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" />
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Silhouette Figure -->
+                    <div class="walker-figure">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r">
+                                    <path fill="#201c18" d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" />
+                                </g>
+                                <g class="hip-r">
+                                    <path fill="#191512" d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r">
+                                        <path fill="#13100e" d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" />
+                                    </g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path fill="#383028" d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path fill="#25201a" d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path fill="#211c17" d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse fill="#25201a" cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path fill="#181411" d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path fill="#221e19" d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l">
+                                        <path fill="#1a1613" d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" />
+                                    </g>
+                                </g>
+                                <g class="shoulder-l">
+                                    <path fill="#322a22" d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" />
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Student 2: Brisk Student in Foreground -->
+                <div class="walker-unit walker-3 offset-1" id="walkerStudent2">
+                    <div class="walker-shadow">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r"><path d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                                <g class="hip-r">
+                                    <path d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r"><path d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l"><path d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                                </g>
+                                <g class="shoulder-l"><path d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="walker-figure">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r"><path fill="#201c18" d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                                <g class="hip-r">
+                                    <path fill="#191512" d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r"><path fill="#13100e" d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path fill="#383028" d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path fill="#25201a" d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path fill="#211c17" d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse fill="#25201a" cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path fill="#181411" d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path fill="#221e19" d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l"><path fill="#1a1613" d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                                </g>
+                                <g class="shoulder-l"><path fill="#322a22" d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Student 3: Companion Walker in Distance -->
+                <div class="walker-unit walker-2 offset-2" id="walkerStudent3">
+                    <div class="walker-shadow">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r"><path d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                                <g class="hip-r">
+                                    <path d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r"><path d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l"><path d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                                </g>
+                                <g class="shoulder-l"><path d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="walker-figure">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r"><path fill="#201c18" d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                                <g class="hip-r">
+                                    <path fill="#191512" d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r"><path fill="#13100e" d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path fill="#383028" d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path fill="#25201a" d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path fill="#211c17" d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse fill="#25201a" cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path fill="#181411" d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path fill="#221e19" d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l"><path fill="#1a1613" d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                                </g>
+                                <g class="shoulder-l"><path fill="#322a22" d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Student 4: Mid-tempo student with shoulder bag -->
+                <div class="walker-unit walker-4 offset-3" id="walkerStudent4">
+                    <div class="walker-shadow">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r"><path d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                                <g class="hip-r">
+                                    <path d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r"><path d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l"><path d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                                </g>
+                                <g class="shoulder-l"><path d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="walker-figure">
+                        <svg viewBox="0 0 90 160" width="90" height="160">
+                            <g class="bob-motion">
+                                <g class="shoulder-r"><path fill="#201c18" d="M40 38 C37 46, 33 56, 30 68 C29 73, 34 76, 37 73 C40 62, 43 50, 45 40 Z" /></g>
+                                <g class="hip-r">
+                                    <path fill="#191512" d="M37 75 C37 86, 37 98, 38 110 L45 110 C45 98, 44 86, 43 75 Z" />
+                                    <g class="knee-r"><path fill="#13100e" d="M38 110 C38 122, 38 136, 38 145 C35 146, 34 148, 36 148 L52 148 C52 144, 48 141, 46 134 C45 124, 45 116, 44 110 Z" /></g>
+                                </g>
+                                <g class="torso-sway">
+                                    <path fill="#383028" d="M29 42 C23 48, 20 60, 24 72 C27 78, 34 80, 38 77 C36 67, 36 54, 38 43 Z" />
+                                    <path fill="#25201a" d="M38 34 C33 40, 32 52, 32 68 C32 80, 34 86, 46 86 C50 82, 51 64, 50 48 C49 38, 47 34, 43 33 Z" />
+                                    <path fill="#211c17" d="M39 26 L39 34 L45 34 L45 26 Z" />
+                                    <ellipse fill="#25201a" cx="42" cy="18" rx="8" ry="9.5" />
+                                    <path fill="#181411" d="M33 17 C33 12, 50 12, 52 17 C54 19, 32 20, 33 17 Z" />
+                                </g>
+                                <g class="hip-l">
+                                    <path fill="#221e19" d="M40 75 C40 86, 41 98, 42 110 L48 110 C47 98, 46 86, 45 75 Z" />
+                                    <g class="knee-l"><path fill="#1a1613" d="M42 110 C42 122, 42 136, 42 145 C39 146, 38 148, 40 148 L56 148 C56 144, 52 141, 50 134 C49 124, 49 116, 48 110 Z" /></g>
+                                </g>
+                                <g class="shoulder-l"><path fill="#322a22" d="M43 38 C46 48, 50 58, 52 70 C53 74, 48 76, 46 73 C44 62, 40 50, 38 40 Z" /></g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Interactive Simulation Controls -->
+    <footer class="controls-panel">
+        
+        <!-- Scene Selection -->
+        <div class="control-group">
+            <span class="control-label">Scene</span>
+            <button type="button" id="btnThemeRef" class="control-btn-pill active" title="Reference Image Pavement Perspective">
+                🏛️ Reference Pavement
+            </button>
+            <button type="button" id="btnThemeCampus" class="control-btn-pill" title="YTC Campus Entrance Pathway">
+                🏫 Campus Entrance
+            </button>
+        </div>
+
+        <!-- Animation Play/Pause & Speed -->
+        <div class="control-group">
+            <button type="button" id="btnPlayPause" class="control-btn-pill active" title="Toggle Animation State">
+                ⏸ Pause
+            </button>
+            <span class="control-label">Speed</span>
+            <button type="button" class="control-btn-pill btn-speed" data-speed="0.6">0.6x</button>
+            <button type="button" class="control-btn-pill btn-speed active" data-speed="1.0">1.0x</button>
+            <button type="button" class="control-btn-pill btn-speed" data-speed="1.4">1.4x</button>
+        </div>
+
+        <!-- Dynamic Lighting / Shadow Angle -->
+        <div class="control-group">
+            <span class="control-label">Shadow Angle</span>
+            <div class="slider-wrap">
+                <input type="range" id="sliderAngle" min="-72" max="-35" value="-56" step="1">
+                <span id="labelAngle" class="slider-val">-56°</span>
+            </div>
+        </div>
+
+        <!-- Shadow Elongation -->
+        <div class="control-group">
+            <span class="control-label">Shadow Stretch</span>
+            <div class="slider-wrap">
+                <input type="range" id="sliderStretch" min="1.0" max="2.2" value="1.45" step="0.05">
+                <span id="labelStretch" class="slider-val">1.45x</span>
+            </div>
+        </div>
+
+        <!-- Student Count -->
+        <div class="control-group">
+            <span class="control-label">Walkers</span>
+            <button type="button" class="control-btn-pill btn-walkers" data-count="1">1 (Solo)</button>
+            <button type="button" class="control-btn-pill btn-walkers" data-count="2">2 (Duo)</button>
+            <button type="button" class="control-btn-pill btn-walkers active" data-count="4">4 (Group)</button>
+        </div>
+
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        const canvas = document.getElementById("viewportCanvas");
+        const sceneDesc = document.getElementById("sceneDescription");
+        const btnThemeRef = document.getElementById("btnThemeRef");
+        const btnThemeCampus = document.getElementById("btnThemeCampus");
+        const btnPlayPause = document.getElementById("btnPlayPause");
+        const sliderAngle = document.getElementById("sliderAngle");
+        const labelAngle = document.getElementById("labelAngle");
+        const sliderStretch = document.getElementById("sliderStretch");
+        const labelStretch = document.getElementById("labelStretch");
+        const speedButtons = document.querySelectorAll(".btn-speed");
+        const walkerButtons = document.querySelectorAll(".btn-walkers");
+
+        const walker1 = document.getElementById("walkerStudent1");
+        const walker2 = document.getElementById("walkerStudent2");
+        const walker3 = document.getElementById("walkerStudent3");
+        const walker4 = document.getElementById("walkerStudent4");
+
+        // Scene Switching
+        btnThemeRef.addEventListener("click", () => {
+            canvas.className = "viewport-canvas theme-reference";
+            btnThemeRef.classList.add("active");
+            btnThemeCampus.classList.remove("active");
+            sceneDesc.textContent = "Reference Scene: High-Contrast Pavement & Elongated Shadow";
+        });
+
+        btnThemeCampus.addEventListener("click", () => {
+            canvas.className = "viewport-canvas theme-campus";
+            btnThemeCampus.classList.add("active");
+            btnThemeRef.classList.remove("active");
+            sceneDesc.textContent = "Campus Gateway: Pedabayalu YTC Students Walking to Class";
+        });
+
+        // Play / Pause
+        let isPlaying = true;
+        btnPlayPause.addEventListener("click", () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                canvas.classList.remove("paused");
+                btnPlayPause.textContent = "⏸ Pause";
+                btnPlayPause.classList.add("active");
+            } else {
+                canvas.classList.add("paused");
+                btnPlayPause.textContent = "▶ Resume";
+                btnPlayPause.classList.remove("active");
+            }
+        });
+
+        // Shadow Angle Slider
+        sliderAngle.addEventListener("input", (e) => {
+            const val = e.target.value;
+            document.documentElement.style.setProperty("--shadow-skew", val + "deg");
+            labelAngle.textContent = val + "°";
+        });
+
+        // Shadow Stretch Slider
+        sliderStretch.addEventListener("input", (e) => {
+            const val = parseFloat(e.target.value);
+            document.documentElement.style.setProperty("--shadow-scale-x", val);
+            labelStretch.textContent = val.toFixed(2) + "x";
+        });
+
+        // Speed Multipliers
+        speedButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                speedButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const speed = parseFloat(btn.dataset.speed);
+                const baseStride = 0.94;
+                const baseTrack = 14;
+                document.documentElement.style.setProperty("--stride-time", (baseStride / speed).toFixed(2) + "s");
+                document.documentElement.style.setProperty("--track-time", (baseTrack / speed).toFixed(2) + "s");
+            });
+        });
+
+        // Student Walkers Count
+        walkerButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                walkerButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const count = parseInt(btn.dataset.count, 10);
+                
+                walker1.style.display = count >= 1 ? "block" : "none";
+                walker2.style.display = count >= 2 ? "block" : "none";
+                walker3.style.display = count >= 3 ? "block" : "none";
+                walker4.style.display = count >= 4 ? "block" : "none";
+            });
+        });
+    </script>
+</body>
+</html>
